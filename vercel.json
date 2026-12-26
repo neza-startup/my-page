@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!assets/|mypage/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
