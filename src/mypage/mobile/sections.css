@@ -168,7 +168,7 @@
     box-shadow: 0 1.6px 4.8px #1212170d, 0 11.2px 28.8px -4.8px #1212171a;
   }
   .mp-m-toast-cita { left: 168px; top: 18px; transform: rotate(-3deg); }
-  .mp-m-toast-order { left: 96px; top: 496px; transform: rotate(2.5deg); }
+  .mp-m-toast-order { left: 96px; top: 496px; transform: rotate(-3deg); }
   .mp-m-toast span { display: flex; flex-direction: column; gap: 1.6px; }
   .mp-m-toast strong { font-size: 12px; font-weight: 700; letter-spacing: -0.12px; color: #18181b; }
   .mp-m-toast em { font-style: normal; font-size: 10.4px; font-weight: 400; color: #71717a; }
@@ -808,11 +808,11 @@
   }
   .mp-m-toast-order {
     left: 114px;
-    top: 411px;
+    top: 410px;
     width: 218.208px;
     height: 50.4px;
     box-sizing: border-box;
-    transform: rotate(2.5deg);
+    transform: rotate(-3deg);
   }
   .mp-m-hero-wa {
     display: none;
