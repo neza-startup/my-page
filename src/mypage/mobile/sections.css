@@ -155,10 +155,13 @@
   }
   .mp-m-chip-cat { left: -12px; top: 114px; transform: rotate(4deg); }
   .mp-m-chip-star { left: -16px; top: 410px; transform: rotate(3deg); }
+  .mp-m-chip-promo { display: none; }
   .mp-m-chip-tile { width: 27.285px; height: 27.285px; border-radius: 999px; display: flex; align-items: center; justify-content: center; }
   .mp-m-chip-gold { background: #ad8e5e; }
   .mp-m-chip-amber { background: #f59e0b; }
+  .mp-m-chip-pink { background: #db2777; }
   .mp-m-chip-glyph { width: 16.371px; height: 16.371px; object-fit: contain; flex-shrink: 0; }
+  .mp-m-chip-glyph-tag { width: 14.8px; height: 14.8px; }
   .mp-m-toast {
     background: #fff;
     border: 0.8px solid #e4e4e7;
@@ -772,6 +775,15 @@
     box-sizing: border-box;
     transform: rotate(3deg);
   }
+  .mp-m-chip-promo {
+    display: flex;
+    left: 211px;
+    top: 206px;
+    height: 40.018px;
+    box-sizing: border-box;
+    transform: rotate(3.5deg);
+    transform-origin: 0 0;
+  }
   .mp-m-wa {
     display: none;
   }
@@ -816,5 +828,51 @@
   }
   .mp-m-hero-wa {
     display: none;
+  }
+}
+
+@media (max-width: 402px) {
+  .mp-m-chip-promo {
+    font-size: 12.5px;
+    padding: 5.2px 11px 5.2px 5.2px;
+    gap: 6.2px;
+  }
+  .mp-m-chip-promo .mp-m-chip-tile {
+    width: 25.6px;
+    height: 25.6px;
+  }
+  .mp-m-chip-promo .mp-m-chip-glyph-tag {
+    width: 13.6px;
+    height: 13.6px;
+  }
+}
+
+@media (max-width: 390px) {
+  .mp-m-chip-promo {
+    left: 208px;
+    font-size: 12.25px;
+    padding: 5px 10px 5px 5px;
+    gap: 5.8px;
+  }
+  .mp-m-chip-promo .mp-m-chip-tile {
+    width: 24.8px;
+    height: 24.8px;
+  }
+}
+
+@media (max-width: 375px) {
+  .mp-m-chip-promo {
+    left: 206px;
+    font-size: 12px;
+    padding: 4.8px 9px 4.8px 4.8px;
+    gap: 5.4px;
+  }
+  .mp-m-chip-promo .mp-m-chip-tile {
+    width: 24.2px;
+    height: 24.2px;
+  }
+  .mp-m-chip-promo .mp-m-chip-glyph-tag {
+    width: 13px;
+    height: 13px;
   }
 }
