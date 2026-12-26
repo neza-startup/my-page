@@ -10,6 +10,7 @@ const arrow = '/mypage/02-hero/fa-arrow-right--0dc36a05.svg'
 const waSticker = '/mypage/02-hero/fa-whatsapp--6d819d8c.svg'
 const catalogIcon = '/mypage/02-hero/fa-table-cells-large--c9270fd3.svg'
 const star = '/mypage/02-hero/fa-star--2c9dd415.svg'
+const tagIcon = '/mypage/02-hero/fa-tag--white.svg'
 const calendar = '/mypage/02-hero/fa-calendar--2a574af1.svg'
 const waToast = '/mypage/02-hero/fa-whatsapp-glyph-white.svg'
 
@@ -74,6 +75,10 @@ export default function HeroMobile() {
             <div className="mp-m-float mp-m-chip mp-m-chip-star">
               <span className="mp-m-chip-tile mp-m-chip-amber"><Glyph src={star} className="mp-m-chip-glyph" /></span>
               <strong className="mp-m-nowrap">Reseñas en Google</strong>
+            </div>
+            <div className="mp-m-float mp-m-chip mp-m-chip-promo">
+              <span className="mp-m-chip-tile mp-m-chip-pink"><Glyph src={tagIcon} className="mp-m-chip-glyph mp-m-chip-glyph-tag" /></span>
+              <strong className="mp-m-nowrap">Promociones</strong>
             </div>
             <div className="mp-m-float mp-m-toast mp-m-toast-order">
               <span className="mp-m-toast-wa"><Glyph src={waToast} className="mp-m-toast-wa-glyph" /></span>
