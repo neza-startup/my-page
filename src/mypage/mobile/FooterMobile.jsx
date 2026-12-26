@@ -23,7 +23,6 @@ const LINK_ROWS = [
   NAV_LINKS.slice(2, 4),
   NAV_LINKS.slice(4, 6),
   NAV_LINKS.slice(6, 9),
-  [['https://mypage.nezastartup.com', 'mypage.nezastartup.com']],
 ]
 
 function goTop(event) {
@@ -58,6 +57,7 @@ export default function FooterMobile() {
         </a>
       </div>
       <p className="mp-m-footer-tagline">Todos tus links en una sola página.</p>
+      <a className="mp-m-footer-site" href="https://mypage.nezastartup.com" data-label="mypage.nezastartup.com">mypage.nezastartup.com</a>
 
       <div className="mp-m-footer-section">
         <p className="mp-m-footer-heading">Producto</p>
