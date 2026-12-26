@@ -98,7 +98,7 @@ export default function FooterWide() {
           </div>
         </div>
         <div className="mp-wide-footer-rule" />
-        <p className="mp-wide-footer-copy">© 2026 Neza Startup. All rights reserved.</p>
+        <p className="mp-wide-footer-copy">© 2026 myPage by Neza Startup. All rights reserved.</p>
       </div>
     </footer>
   )

@@ -735,12 +735,13 @@
   }
   .mp-m-footer .mp-m-footer-copy {
     margin: 20px 0 0;
+    max-width: 100%;
     color: #71717A;
     font-size: 13px;
     font-weight: 400;
     line-height: normal;
     text-align: center;
-    white-space: nowrap !important;
+    white-space: normal;
   }
 }
 

@@ -74,7 +74,7 @@ export default function Footer() {
       </div>
       <div className="bg-[#e4e4e7] h-px relative shrink-0 w-full" data-node-id="651:8510" data-name="Divider" />
       <p className="[word-break:break-word] font-normal leading-[normal] not-italic relative shrink-0 text-[#71717a] text-[13px] whitespace-nowrap" data-node-id="651:8511">
-        © 2026 Neza Startup. All rights reserved.
+        © 2026 myPage by Neza Startup. All rights reserved.
       </p>
     </div>
   );
