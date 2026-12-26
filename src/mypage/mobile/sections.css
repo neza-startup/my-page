@@ -732,6 +732,7 @@
   .mp-m-stage-fit {
     max-width: 308px;
     aspect-ratio: 308 / 458;
+    margin-bottom: 36px;
   }
   .mp-m-stage {
     width: 308px;
@@ -806,8 +807,8 @@
     height: 13.559px;
   }
   .mp-m-toast-order {
-    left: 48px;
-    top: 354px;
+    left: 114px;
+    top: 432px;
     width: 218.208px;
     height: 50.4px;
     box-sizing: border-box;
