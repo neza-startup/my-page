@@ -114,7 +114,7 @@ export default function FooterMobile() {
       </div>
 
       <div className="mp-m-footer-rule" />
-      <p className="mp-m-footer-copy">© 2026 Neza Startup. All rights reserved.</p>
+      <p className="mp-m-footer-copy">© 2026 myPage by Neza Startup. All rights reserved.</p>
     </footer>
   )
 }
