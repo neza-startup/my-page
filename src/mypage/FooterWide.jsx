@@ -43,6 +43,7 @@ export default function FooterWide() {
               </a>
             </div>
             <p className="mp-wide-footer-tagline">Todos tus links en una sola página.</p>
+            <a className="mp-wide-footer-site" href="https://mypage.nezastartup.com" data-label="mypage.nezastartup.com">mypage.nezastartup.com</a>
           </div>
           <div className="mp-wide-footer-cols">
             <div className="mp-wide-footer-col">
@@ -50,7 +51,6 @@ export default function FooterWide() {
               {NAV_LINKS.map(([href, label]) => (
                 <a key={href} href={href} data-label={label}>{label}</a>
               ))}
-              <a href="https://mypage.nezastartup.com" data-label="mypage.nezastartup.com">mypage.nezastartup.com</a>
             </div>
             <div className="mp-wide-footer-col">
               <p className="mp-wide-footer-heading">Neza Startup</p>
