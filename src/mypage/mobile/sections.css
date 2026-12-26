@@ -388,23 +388,10 @@
     border-radius: 18.846px;
     box-sizing: border-box;
   }
-  .mp-m-biz-chip {
-    position: absolute;
-    left: 24.56px;
-    top: 24.56px;
-    width: 29.615px;
-    height: 29.615px;
-    border-radius: 14.808px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .mp-m-biz-chip img,
-  .mp-m-biz-chip svg { width: 13.462px; height: 13.462px; display: block; object-fit: contain; }
   .mp-m-biz h3 {
     position: absolute;
     left: 24.56px;
-    top: 66.29px;
+    top: 24.56px;
     width: 301.54px;
     margin: 0;
     font-size: 26.923px;
@@ -415,7 +402,7 @@
   .mp-m-biz > p {
     position: absolute;
     left: 24.56px;
-    top: 103.98px;
+    top: 62.25px;
     width: 228.85px;
     margin: 0;
     font-size: 12.115px;
@@ -426,7 +413,7 @@
   .mp-m-biz-phone {
     position: absolute;
     left: 78.13px;
-    top: 166.61px;
+    top: 124.88px;
     width: 194.714px;
     height: 403.467px;
     overflow: hidden;
@@ -819,12 +806,12 @@
     height: 13.559px;
   }
   .mp-m-toast-order {
-    left: 96px;
-    top: 214px;
+    left: 48px;
+    top: 354px;
     width: 218.208px;
     height: 50.4px;
     box-sizing: border-box;
-    transform: rotate(5deg);
+    transform: rotate(2.5deg);
   }
   .mp-m-hero-wa {
     display: none;
