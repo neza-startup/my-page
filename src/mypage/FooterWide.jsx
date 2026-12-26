@@ -50,6 +50,7 @@ export default function FooterWide() {
               {NAV_LINKS.map(([href, label]) => (
                 <a key={href} href={href} data-label={label}>{label}</a>
               ))}
+              <a href="https://mypage.nezastartup.com" data-label="mypage.nezastartup.com">mypage.nezastartup.com</a>
             </div>
             <div className="mp-wide-footer-col">
               <p className="mp-wide-footer-heading">Neza Startup</p>
