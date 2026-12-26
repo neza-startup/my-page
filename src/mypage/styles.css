@@ -180,6 +180,8 @@ a {
     text-decoration: none;
     white-space: nowrap;
   }
+}
+@media (min-width: 1080px) and (hover: hover) and (pointer: fine) {
   .mp-nav-more-menu a:hover {
     background: #f4f4f5;
   }
@@ -411,8 +413,10 @@ a {
   font: inherit;
   text-align: inherit;
 }
-.carrusel-phone:not(.is-active):hover {
-  filter: drop-shadow(0 12px 22px rgba(17, 17, 17, 0.2));
+@media (hover: hover) and (pointer: fine) {
+  .carrusel-phone:not(.is-active):hover {
+    filter: drop-shadow(0 12px 22px rgba(17, 17, 17, 0.2));
+  }
 }
 .carrusel-phone:focus {
   outline: none;
@@ -576,6 +580,8 @@ a.mp-giro-sitio-url {
   [data-name="Fila · contenido x2"] {
     animation: mp-marquee 72s linear infinite;
   }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   [data-name="Slider · marquee (auto-scroll, loop)"]:hover [data-name="Fila · contenido x2"] {
     animation-play-state: paused;
   }
@@ -643,7 +649,7 @@ a.mp-giro-sitio-url {
 [data-name="Testimonio · El Padrino Relojero (frente)"] {
   transition: transform 200ms ease, box-shadow 200ms ease;
 }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   [data-name^="Módulo ·"]:hover,
   [data-name^="Plan ·"]:hover,
   [data-name^="Paso "]:hover,
@@ -1045,7 +1051,11 @@ a.mp-giro-sitio-url {
     text-decoration: none;
     border-radius: 12px;
   }
+}
+@media (max-width: 1079px) and (hover: hover) and (pointer: fine) {
   .mp-nav-panel a:hover { background: #f4f4f5; }
+}
+@media (max-width: 1079px) {
   .slot-ctas > *,
   .slot-micro > * {
     width: 100% !important;
@@ -2281,17 +2291,26 @@ a.mp-giro-sitio-url {
     pointer-events: none;
     user-select: none;
   }
-  .mp-wide-footer-col > a:not(.mp-wide-footer-line):hover,
   .mp-wide-footer-col > a:not(.mp-wide-footer-line):focus-visible,
-  .mp-wide-footer-line:hover .mp-ext-text,
   .mp-wide-footer-line:focus-visible .mp-ext-text,
-  .mp-wide-footer-social-row:hover .mp-ext-text,
   .mp-wide-footer-social-row:focus-visible .mp-ext-text {
     color: #14110f;
     font-weight: 500;
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+}
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .mp-wide-footer-col > a:not(.mp-wide-footer-line):hover,
+  .mp-wide-footer-line:hover .mp-ext-text,
+  .mp-wide-footer-social-row:hover .mp-ext-text {
+    color: #14110f;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+@media (min-width: 768px) {
   .mp-wide-footer-place,
   .mp-wide-footer-line {
     font-size: 13px;
