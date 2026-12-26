@@ -9,7 +9,7 @@ const PLANS = {
     name: 'Básico',
     blurb: 'Para empezar con tu link en bio personalizado.',
     price: '$129',
-    once: '+ $499 pago único',
+    once: '+ $499 MXN pago único',
     dark: false,
     features: [
       'Links y redes en botones grandes',
@@ -23,7 +23,7 @@ const PLANS = {
     name: 'Negocio',
     blurb: 'Para vender y recibir citas.',
     price: '$199',
-    once: '+ $999 pago único',
+    once: '+ $999 MXN pago único',
     dark: true,
     features: [
       'Todo lo del plan Básico',
@@ -37,7 +37,7 @@ const PLANS = {
     name: 'Pro',
     blurb: 'Para crecer con tu propia marca y dominio.',
     price: '$349',
-    once: '+ $1,499 pago único',
+    once: '+ $1,499 MXN pago único',
     dark: false,
     features: [
       'Todo lo del plan Negocio',
@@ -78,7 +78,7 @@ export default function PreciosMobile() {
         </header>
         <div className="mp-m-price">
           <span>desde</span>
-          <p className="mp-m-nowrap"><strong>{plan.price}</strong><em>/mes</em></p>
+          <p className="mp-m-nowrap"><strong>{plan.price}</strong><em>MXN</em><em>/mes</em></p>
           <span>{plan.once}</span>
         </div>
         <hr />

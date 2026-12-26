@@ -335,7 +335,7 @@
   .mp-m-plan.is-dark header p, .mp-m-plan.is-dark .mp-m-price span { color: #d4d4d8; }
   .mp-m-price { display: flex; flex-direction: column; gap: 4px; }
   .mp-m-price span { font-size: 15px; font-weight: 500; line-height: normal; color: #5e5750; }
-  .mp-m-price p { margin: 0; display: flex; align-items: baseline; gap: 1px; line-height: normal; }
+  .mp-m-price p { margin: 0; display: flex; align-items: baseline; gap: 6px; line-height: normal; }
   .mp-m-price strong { font-size: 40px; font-weight: 700; line-height: normal; color: #14110f; }
   .mp-m-plan.is-dark .mp-m-price strong { color: #fff; }
   .mp-m-price em { font-style: normal; font-size: 20px; font-weight: 600; color: #5e5750; }
