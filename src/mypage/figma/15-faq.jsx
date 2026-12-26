@@ -19,7 +19,7 @@ const ITEMS = [
   },
   {
     q: '¿Cuánto cuesta?',
-    a: 'Los planes empiezan en $129, $199 y $349 al mes, más un pago único de $499, $999 o $1,499 según el plan. Son precios de referencia: te cotizamos según lo que tu negocio necesite.',
+    a: 'Los planes empiezan en $129 MXN, $199 MXN y $349 MXN al mes, más un pago único de $499 MXN, $999 MXN o $1,499 MXN según el plan. Son precios de referencia: te cotizamos según lo que tu negocio necesite.',
   },
   {
     q: '¿Cuánto tarda en estar lista?',
