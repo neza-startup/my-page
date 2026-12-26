@@ -90,9 +90,6 @@ export default function MosaicoMobile() {
       <div className="mp-m-mosaic-fit">
         <div className="mp-m-mosaic-scale">
           <article className="mp-m-biz" style={{ background: '#f4f4f6' }}>
-            <span className="mp-m-biz-chip" style={{ background: active.chipBg }}>
-              <BizIcon icon={active.icon} />
-            </span>
             <h3>{active.title}</h3>
             <p>{active.features}</p>
             <div className="mp-m-biz-phone">
