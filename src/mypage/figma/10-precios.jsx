@@ -26,16 +26,19 @@ export default function Precios() {
             <p className=" font-medium relative shrink-0 text-[#5e5750] text-[15px]" data-node-id="938:428">
               desde
             </p>
-            <div className="content-stretch flex gap-px items-baseline overflow-clip relative shrink-0" data-node-id="938:429" data-name="Mensual · /mes">
+            <div className="content-stretch flex gap-[6px] items-baseline overflow-clip relative shrink-0" data-node-id="938:429" data-name="Mensual · /mes">
               <p className=" font-bold relative shrink-0 text-[#14110f] text-[40px]" data-node-id="938:430">
                 $129
+              </p>
+              <p className=" font-semibold relative shrink-0 text-[#5e5750] text-[20px]" data-name="Moneda · MXN">
+                MXN
               </p>
               <p className=" font-semibold relative shrink-0 text-[#5e5750] text-[20px]" data-node-id="938:431">
                 /mes
               </p>
             </div>
             <p className=" font-medium relative shrink-0 text-[#5e5750] text-[15px]" data-node-id="938:432">
-              + $499 pago único
+              + $499 MXN pago único
             </p>
           </div>
           <div className="bg-[#e4e4e7] h-px relative shrink-0 w-full" data-node-id="651:8053" data-name="Divisor" />
@@ -120,16 +123,19 @@ export default function Precios() {
             <p className=" font-medium relative shrink-0 text-[#d4d4d8] text-[15px]" data-node-id="938:434">
               desde
             </p>
-            <div className="content-stretch flex gap-px items-baseline overflow-clip relative shrink-0" data-node-id="938:435" data-name="Mensual · /mes">
+            <div className="content-stretch flex gap-[6px] items-baseline overflow-clip relative shrink-0" data-node-id="938:435" data-name="Mensual · /mes">
               <p className=" font-bold relative shrink-0 text-[40px] text-white" data-node-id="938:436">
                 $199
+              </p>
+              <p className=" font-semibold relative shrink-0 text-[#d4d4d8] text-[20px]" data-name="Moneda · MXN">
+                MXN
               </p>
               <p className=" font-semibold relative shrink-0 text-[#d4d4d8] text-[20px]" data-node-id="938:437">
                 /mes
               </p>
             </div>
             <p className=" font-medium relative shrink-0 text-[#d4d4d8] text-[15px]" data-node-id="938:438">
-              + $999 pago único
+              + $999 MXN pago único
             </p>
           </div>
           <div className="bg-[#3f3f46] h-px relative shrink-0 w-full" data-node-id="651:8087" data-name="Divisor" />
@@ -214,16 +220,19 @@ export default function Precios() {
             <p className=" font-medium relative shrink-0 text-[#5e5750] text-[15px]" data-node-id="938:440">
               desde
             </p>
-            <div className="content-stretch flex gap-px items-baseline overflow-clip relative shrink-0" data-node-id="938:441" data-name="Mensual · /mes">
+            <div className="content-stretch flex gap-[6px] items-baseline overflow-clip relative shrink-0" data-node-id="938:441" data-name="Mensual · /mes">
               <p className=" font-bold relative shrink-0 text-[#14110f] text-[40px]" data-node-id="938:442">
                 $349
+              </p>
+              <p className=" font-semibold relative shrink-0 text-[#5e5750] text-[20px]" data-name="Moneda · MXN">
+                MXN
               </p>
               <p className=" font-semibold relative shrink-0 text-[#5e5750] text-[20px]" data-node-id="938:443">
                 /mes
               </p>
             </div>
             <p className=" font-medium relative shrink-0 text-[#5e5750] text-[15px]" data-node-id="938:444">
-              + $1,499 pago único
+              + $1,499 MXN pago único
             </p>
           </div>
           <div className="bg-[#e4e4e7] h-px relative shrink-0 w-full" data-node-id="651:8123" data-name="Divisor" />
