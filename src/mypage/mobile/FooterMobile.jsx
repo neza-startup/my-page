@@ -23,6 +23,7 @@ const LINK_ROWS = [
   NAV_LINKS.slice(2, 4),
   NAV_LINKS.slice(4, 6),
   NAV_LINKS.slice(6, 9),
+  [['https://mypage.nezastartup.com', 'mypage.nezastartup.com']],
 ]
 
 function goTop(event) {
