@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faArrowRight, faClock, faVideo, faWandMagicSparkles, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { NEZA_STAR_SRC } from './calendly.js'
 import { WHATSAPP_URL } from './contact.js'
-import CalendlyEmbed from './CalendlyEmbed.jsx'
+import CalendlyEmbed, { CALENDLY_CARD_HEIGHT } from './CalendlyEmbed.jsx'
 
 const DETAILS = [
   [faClock, '45 min'],
@@ -124,15 +124,17 @@ export default function DemoModal({ open, onClose }) {
         aria-labelledby={titleId}
         tabIndex={-1}
       >
-        <button
-          ref={closeRef}
-          type="button"
-          className="mp-demo-close"
-          aria-label="Cerrar"
-          onClick={onClose}
-        >
-          <FontAwesomeIcon icon={faXmark} />
-        </button>
+        <div className="mp-demo-dialog-bar">
+          <button
+            ref={closeRef}
+            type="button"
+            className="mp-demo-close"
+            aria-label="Cerrar"
+            onClick={onClose}
+          >
+            <FontAwesomeIcon icon={faXmark} />
+          </button>
+        </div>
         <div className="mp-demo-dialog-body">
           <aside className="mp-demo-dialog-side">
             <div className="mp-demo-brand">
@@ -160,7 +162,10 @@ export default function DemoModal({ open, onClose }) {
             </a>
           </aside>
           <div className="mp-demo-dialog-cal">
-            <CalendlyEmbed fill={desktop} minHeight={700} />
+            <CalendlyEmbed
+              crop={desktop}
+              minHeight={CALENDLY_CARD_HEIGHT}
+            />
           </div>
         </div>
       </div>
