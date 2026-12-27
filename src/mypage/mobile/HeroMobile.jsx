@@ -1,6 +1,7 @@
 import PhoneRelojeria from '../figma/02-hero/865-646.jsx'
 import PhoneCafe from '../figma/02-hero/865-863.jsx'
 import PhoneBarberia from '../figma/02-hero/865-1068.jsx'
+import { goToSection } from '../scrollToSection.js'
 
 const pin = '/mypage/02-hero/fa-location-dot--da124ef0.svg'
 const palette = '/mypage/02-hero/fa-palette--f9f3605c.svg'
@@ -90,7 +91,7 @@ export default function HeroMobile() {
           </div>
         </div>
         <div className="mp-m-ctas">
-          <a className="mp-m-cta mp-m-cta-dark" href="https://wa.me/527774447232" target="_blank" rel="noreferrer">
+          <a className="mp-m-cta mp-m-cta-dark" href="#contacto" onClick={(event) => goToSection(event, '#contacto')}>
             <span className="mp-m-nowrap">Quiero mi página</span>
             <Glyph src={wa} className="mp-m-cta-icon" />
           </a>

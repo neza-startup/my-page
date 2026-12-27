@@ -1,10 +1,12 @@
+import { goToSection } from '../../scrollToSection.js'
+
 const imgFaWhatsapp = '/mypage/02-hero/fa-whatsapp--28e82642.svg';
 const imgFaArrowRight = '/mypage/02-hero/fa-arrow-right--0dc36a05.svg';
 
 export default function CtAs() {
   return (
     <div className="content-stretch flex gap-[14px] items-center relative size-full" data-node-id="865:516" data-name="CTAs">
-      <a href="https://wa.me/527774447232" target="_blank" rel="noreferrer" className="bg-[#111] content-stretch flex gap-[10px] items-center justify-center px-[28px] py-[17px] relative rounded-[999px] shrink-0" data-node-id="865:517" data-name="Button · Quiero mi página">
+      <a href="#contacto" className="bg-[#111] content-stretch flex gap-[10px] items-center justify-center px-[28px] py-[17px] relative rounded-[999px] shrink-0" data-node-id="865:517" data-name="Button · Quiero mi página" onClick={(event) => goToSection(event, '#contacto')}>
         <p className="[word-break:break-word] font-semibold leading-[normal] not-italic relative shrink-0 text-[17px] text-white whitespace-nowrap" data-node-id="865:521">
           Quiero mi página
         </p>
