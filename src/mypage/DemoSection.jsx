@@ -61,7 +61,7 @@ export default function DemoSection() {
       </div>
       <div className="mp-demo-cal">
         {embedReady ? (
-          <CalendlyEmbed title="Selecciona día y hora para tu demo" heightPad={0} />
+          <CalendlyEmbed title="Selecciona día y hora para tu demo" heightPad={0} fitMobile />
         ) : (
           <div className="mp-demo-cal-placeholder" aria-hidden="true" />
         )}
