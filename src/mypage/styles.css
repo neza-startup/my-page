@@ -2958,6 +2958,15 @@ a.mp-giro-sitio-url {
   box-shadow: none;
 }
 
+.mp-calendly-embed.is-mobile-fit {
+  overflow: hidden;
+}
+
+.mp-calendly-embed,
+.mp-demo-cal-placeholder {
+  transition: height 180ms ease;
+}
+
 .mp-demo-cal-placeholder {
   height: 700px;
 }
@@ -3173,7 +3182,11 @@ body.mp-demo-modal-open .mp-float {
     align-items: stretch;
     gap: 28px;
     width: 100%;
-    padding: 3px 20px 22px;
+    padding: 3px 20px 0;
+  }
+
+  #faq > [data-name="Preguntas frecuentes"] {
+    padding-top: 12px !important;
   }
 
   .mp-demo-copy {
@@ -3232,7 +3245,7 @@ body.mp-demo-modal-open .mp-float {
   }
 
   .mp-demo-cal-placeholder {
-    height: 700px;
+    height: 528px;
   }
 }
 
