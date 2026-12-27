@@ -8,6 +8,7 @@ const imgStarNeza = '/mypage/01-nav/icon-star-neza.svg';
 const imgLinkOutline = '/mypage/01-nav/icon-link-outline.svg';
 const imgWhatsappGreen = '/mypage/01-nav/fa-whatsapp-green.svg';
 const imgFaChevronDown = '/mypage/01-nav/fa-chevron-down.svg';
+const imgFaArrowRight = '/mypage/01-nav/fa-arrow-right.svg';
 
 const BLUR_FADE = 'linear-gradient(180deg, #000 0%, #000 40%, rgba(0,0,0,0.45) 72%, transparent 100%)'
 const BLUR_BG = 'linear-gradient(180deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.48) 55%, rgba(255,255,255,0) 100%)'
@@ -293,6 +294,13 @@ export default function Nav() {
                 <RightArrow />
               </a>
             ))}
+            <div className="mp-nav-panel-foot">
+              <span>¿Tienes un negocio?</span>
+              <a href="#contacto" onClick={(event) => goTo(event, '#contacto')}>
+                Agendar demo
+                <img alt="" src={imgFaArrowRight} width="14" height="14" />
+              </a>
+            </div>
           </div>
         </div>
       </div>
