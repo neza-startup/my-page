@@ -24,3 +24,5 @@ export const NAV_MORE_LINKS = [
   ['#contacto', 'Contáctanos'],
   ['#faq', 'Preguntas frecuentes'],
 ]
+
+export const NAV_CONTACT_LINK = ['#contacto', 'Contáctanos']

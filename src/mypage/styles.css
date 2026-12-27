@@ -185,6 +185,9 @@ a {
     text-decoration: none;
     color: inherit;
   }
+  .mp-nav.is-scrolled .mp-nav-contact {
+    display: none;
+  }
   .mp-nav-links {
     flex: none;
     min-width: auto;
@@ -1130,7 +1133,8 @@ a.mp-giro-sitio-url {
   }
   [data-name="Nav links"],
   .mp-nav-links,
-  .mp-nav-more { display: none !important; }
+  .mp-nav-more,
+  .mp-nav-contact { display: none !important; }
   .mp-nav-actions,
   .mp-nav-demo { display: none !important; }
   [data-name="Button · Quiero mi página"] { display: none !important; }

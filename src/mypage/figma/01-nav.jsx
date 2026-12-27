@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
-import { NAV_LINKS, NAV_MORE_LINKS, NAV_PRIMARY_LINKS } from '../navLinks.js'
+import { NAV_CONTACT_LINK, NAV_LINKS, NAV_MORE_LINKS, NAV_PRIMARY_LINKS } from '../navLinks.js'
 import RightArrow from '../RightArrow.jsx'
 
 const imgFaWhatsapp = '/mypage/01-nav/fa-whatsapp--171d38d5.svg';
@@ -239,7 +239,7 @@ export default function Nav() {
                     className={moreOpen ? 'mp-nav-more-menu is-open' : 'mp-nav-more-menu'}
                     hidden={!moreOpen}
                   >
-                    {NAV_MORE_LINKS.map(([href, label]) => (
+                    {NAV_MORE_LINKS.filter(([href]) => scrolled || href !== NAV_CONTACT_LINK[0]).map(([href, label]) => (
                       <a key={href} href={href} onClick={(event) => goTo(event, href)}>
                         <span>{label}</span>
                         <RightArrow />
@@ -247,6 +247,13 @@ export default function Nav() {
                     ))}
                   </div>
                 </div>
+                <a
+                  className="mp-nav-contact"
+                  href={NAV_CONTACT_LINK[0]}
+                  onClick={(event) => goTo(event, NAV_CONTACT_LINK[0])}
+                >
+                  {NAV_CONTACT_LINK[1]}
+                </a>
               </div>
               <div className="mp-nav-actions">
                 <a
