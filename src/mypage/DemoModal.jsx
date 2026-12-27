@@ -2,16 +2,16 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
-import { faClock, faVideo, faWandMagicSparkles, faXmark } from '@fortawesome/free-solid-svg-icons'
+import { faCalendar, faClock, faVideo, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { NEZA_STAR_SRC } from './calendly.js'
 import { WHATSAPP_URL } from './contact.js'
 import CalendlyEmbed, { CALENDLY_CARD_HEIGHT } from './CalendlyEmbed.jsx'
 import ExternalArrow from './ExternalArrow.jsx'
 
 const DETAILS = [
-  [faClock, '45 min'],
+  [faClock, '30 min'],
   [faVideo, 'Videollamada'],
-  [faWandMagicSparkles, 'Agenda la reunión sin compromiso'],
+  [faCalendar, 'Agenda la reunión sin compromiso'],
 ]
 
 function lockBodyScroll() {
