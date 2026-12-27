@@ -151,9 +151,9 @@ a {
 
 .mp-nav.is-scrolled [data-name="Nav pill"] {
   width: 100%;
-  max-width: min(1280px, 100%);
+  max-width: min(1140px, 100%);
   height: 67px;
-  padding: 12px 12px 12px 24px;
+  padding: 12px 18px;
   border-radius: 999px;
   border-color: #e4e4e7;
   box-shadow: 0 18px 24px #3b2a1a17;
@@ -166,6 +166,22 @@ a {
 }
 
 @media (min-width: 1080px) {
+  .mp-nav-inner,
+  .mp-nav.is-scrolled .mp-nav-inner {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    column-gap: 16px;
+  }
+  .mp-nav-lockup {
+    justify-self: start;
+  }
+  .mp-nav-links {
+    justify-self: center;
+  }
+  .mp-nav-actions {
+    justify-self: end;
+  }
   .mp-nav-links {
     position: static;
     transform: none;
@@ -219,7 +235,9 @@ a {
     display: none;
     position: absolute;
     top: calc(100% + 14px);
-    right: 0;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
     z-index: 50;
     min-width: 220px;
     padding: 8px;
@@ -1003,75 +1021,36 @@ a.mp-giro-sitio-url {
 
 @media (min-width: 1280px) and (max-width: 1439px) {
   .mp-nav.is-scrolled > [data-name="Nav"] {
-    padding: 20px 12px 0;
+    padding: 20px 16px 0;
   }
   .mp-nav.is-scrolled .mp-nav-inner {
-    gap: 16px;
+    column-gap: 12px;
   }
   .mp-nav.is-scrolled [data-name="Nav pill"] {
-    max-width: 100%;
-    padding: 12px 10px 12px 18px;
+    max-width: min(1140px, 100%);
+    padding: 12px 16px;
   }
   .mp-nav.is-scrolled .mp-nav-links {
-    gap: 12px;
+    gap: 14px;
     font-size: 14px;
   }
 }
 
 @media (min-width: 1080px) and (max-width: 1279px) {
   .mp-nav.is-scrolled > [data-name="Nav"] {
-    padding: 16px 8px 0;
+    padding: 16px 12px 0;
   }
   .mp-nav-inner,
   .mp-nav.is-scrolled .mp-nav-inner {
-    gap: 12px;
+    column-gap: 12px;
   }
   .mp-nav.is-scrolled [data-name="Nav pill"] {
-    max-width: 100%;
-    padding: 12px 8px 12px 12px;
+    max-width: min(1100px, 100%);
+    padding: 12px 14px;
   }
   .mp-nav-links,
   .mp-nav.is-scrolled .mp-nav-links {
-    gap: 10px;
-    font-size: 13.5px;
-  }
-  .mp-nav-demo {
-    padding: 0 12px 0 14px;
-    font-size: 13.5px;
-  }
-  .mp-nav [data-name="Button · Quiero mi página"] {
-    padding-left: 14px;
-    padding-right: 14px;
-  }
-}
-
-@media (min-width: 1080px) and (max-width: 1199px) {
-  .mp-nav-inner,
-  .mp-nav.is-scrolled .mp-nav-inner {
-    gap: 8px;
-  }
-  .mp-nav-links,
-  .mp-nav.is-scrolled .mp-nav-links {
-    gap: 8px;
-    font-size: 13px;
-  }
-  .mp-nav-neza,
-  .mp-nav-mypage {
-    font-size: 16px;
-  }
-  .mp-nav-divider {
-    margin: 0 10px;
-  }
-  .mp-nav-demo {
-    padding: 0 10px 0 12px;
-    font-size: 13px;
-  }
-  .mp-nav [data-name="Button · Quiero mi página"] {
-    gap: 8px;
-    padding-left: 12px;
-    padding-right: 12px;
-  }
-  .mp-nav [data-name="Button · Quiero mi página"] p {
+    gap: 12px;
     font-size: 14px;
   }
 }

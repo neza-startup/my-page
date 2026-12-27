@@ -11,17 +11,16 @@ export const NAV_LINKS = [
 ]
 
 export const NAV_PRIMARY_LINKS = [
-  ['#que-incluye', 'Módulos y funciones'],
   ['#ejemplos', 'Ejemplos'],
   ['#como-funciona', 'Cómo funciona'],
-  ['#precios', 'Planes y precios'],
-  ['#contacto', 'Contáctanos'],
+  ['#precios', 'Precios'],
 ]
 
 export const NAV_MORE_LINKS = [
+  ['#que-incluye', 'Módulos y funciones'],
   ['#personalizacion', 'Diseño personalizado'],
   ['#ventajas', 'Ventajas y beneficios'],
   ['#testimonios', 'Testimonios'],
+  ['#contacto', 'Contáctanos'],
   ['#faq', 'Preguntas frecuentes'],
 ]
-
