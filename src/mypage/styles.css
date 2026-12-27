@@ -2784,25 +2784,25 @@ a.mp-giro-sitio-url {
   flex: 0 0 440px;
   width: 440px;
   max-width: 440px;
-  padding-top: 142px;
+  padding-top: 161px;
 }
 
 .mp-demo-copy h2 {
   margin: 0;
   color: #14110f;
-  font-size: 60px;
+  font-size: 49px;
   font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -1.8px;
+  line-height: 1.1;
+  letter-spacing: -1.35px;
 }
 
 .mp-demo-lead {
   margin: 16px 0 0;
   max-width: 420px;
   color: #5e5750;
-  font-size: 19px;
+  font-size: 17.5px;
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.525;
 }
 
 .mp-demo-checks {
@@ -3106,8 +3106,8 @@ body.mp-demo-modal-open .mp-float {
   }
 
   .mp-demo-copy h2 {
-    font-size: 34px;
-    line-height: 1.08;
+    font-size: 33px;
+    line-height: 1.1;
     letter-spacing: -0.8px;
   }
 
@@ -3115,8 +3115,8 @@ body.mp-demo-modal-open .mp-float {
     margin-top: 14px;
     max-width: none;
     color: #5e5750;
-    font-size: 19px;
-    line-height: 1.5;
+    font-size: 17.5px;
+    line-height: 1.525;
   }
 
   .mp-demo-checks {
