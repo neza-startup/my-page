@@ -2808,18 +2808,19 @@ a.mp-giro-sitio-url {
 .mp-demo-checks {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 15px;
   margin: 24px 0 0;
-  padding: 0;
+  padding: 0 0 22px;
   list-style: none;
+  border-bottom: 1px solid #e5e7eb;
 }
 
 .mp-demo-checks li {
   display: flex;
   align-items: center;
-  gap: 10px;
-  color: #3f3a36;
-  font-size: 15px;
+  gap: 12px;
+  color: #111827;
+  font-size: 16px;
   font-weight: 500;
   line-height: 1.4;
 }
@@ -2829,23 +2830,24 @@ a.mp-giro-sitio-url {
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 18px;
-  height: 18px;
+  width: 23px;
+  height: 23px;
   border-radius: 999px;
-  background: #f4f4f5;
-  color: #52525b;
+  background: #2563eb;
+  color: #ffffff;
 }
 
 .mp-demo-check svg {
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
 }
 
 .mp-demo-wa {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 22px;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 19px;
   color: #6b6560;
   font-size: 15px;
   font-weight: 500;
@@ -2853,9 +2855,31 @@ a.mp-giro-sitio-url {
   text-decoration: none;
 }
 
-.mp-demo-wa svg {
-  width: 13px;
-  height: 13px;
+.mp-demo-wa-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #25d366;
+  font-weight: 500;
+}
+
+.mp-demo-wa-brand svg {
+  width: 15px;
+  height: 15px;
+  color: #25d366;
+}
+
+.mp-demo-wa-brand .mp-external-arrow {
+  width: 0.82em;
+  height: 0.82em;
+  margin-left: 0;
+  color: #25d366;
+}
+
+.mp-demo-wa:hover .mp-demo-wa-brand,
+.mp-demo-wa:hover .mp-demo-wa-brand svg,
+.mp-demo-wa:hover .mp-demo-wa-brand .mp-external-arrow {
+  color: #1ebe57;
 }
 
 .mp-demo-cal {
@@ -3047,14 +3071,17 @@ a.mp-giro-sitio-url {
   font-size: 13px;
 }
 
-.mp-demo-dialog-wa span {
+.mp-demo-dialog-wa > span {
   display: inline;
 }
 
-.mp-demo-dialog-wa svg {
-  display: inline;
-  margin-left: 4px;
-  vertical-align: -1px;
+.mp-demo-dialog-wa .mp-demo-wa-brand {
+  gap: 4px;
+}
+
+.mp-demo-dialog-wa .mp-demo-wa-brand svg {
+  width: 14px;
+  height: 14px;
 }
 
 .mp-demo-dialog-body {
@@ -3121,15 +3148,19 @@ body.mp-demo-modal-open .mp-float {
 
   .mp-demo-checks {
     margin-top: 22px;
-    gap: 12px;
+    gap: 15px;
+    padding-bottom: 22px;
   }
 
   .mp-demo-checks li {
-    font-size: 15px;
+    gap: 12px;
+    color: #111827;
+    font-size: 16px;
+    font-weight: 500;
   }
 
   .mp-demo-wa {
-    margin-top: 18px;
+    margin-top: 19px;
     font-size: 15px;
   }
 
