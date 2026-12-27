@@ -2771,9 +2771,9 @@ a.mp-giro-sitio-url {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 24px;
   box-sizing: border-box;
-  width: min(1200px, 100%);
+  width: min(1360px, 100%);
   margin: 0 auto;
   padding: 104px 0 88px;
   background: #ffffff;
@@ -2858,19 +2858,20 @@ a.mp-giro-sitio-url {
 }
 
 .mp-demo-cal {
-  flex: 0 0 740px;
-  width: 740px;
-  min-width: 740px;
-  max-width: 740px;
+  flex: 1 1 896px;
+  width: auto;
+  min-width: 0;
+  max-width: none;
   overflow-x: hidden;
   overflow-y: visible;
+  padding-bottom: 12px;
 }
 
 .mp-demo-cal .mp-calendly-embed {
-  width: 940px;
-  min-width: 940px;
+  width: 1060px;
+  min-width: 1060px;
   max-width: none;
-  margin-left: calc((100% - 940px) / 2);
+  margin-left: calc((100% - 1060px) / 2);
 }
 
 .mp-calendly-embed,
@@ -2902,7 +2903,7 @@ a.mp-giro-sitio-url {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: 24px;
   background: rgba(0, 0, 0, 0.48);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -2911,10 +2912,9 @@ a.mp-giro-sitio-url {
 .mp-demo-dialog {
   position: relative;
   display: flex;
-  width: min(1036px, calc(100vw - 48px));
-  min-height: min(740px, calc(100vh - 32px));
-  height: min(780px, calc(100vh - 32px));
-  max-height: min(780px, calc(100vh - 32px));
+  width: min(1140px, calc(100vw - 48px));
+  height: min(690px, calc(100vh - 48px));
+  max-height: min(690px, calc(100vh - 48px));
   overflow: hidden;
   background: #ffffff;
   border-radius: 24px;
