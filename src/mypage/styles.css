@@ -139,6 +139,10 @@ a {
   transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), gap 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.mp-nav-measure {
+  display: none;
+}
+
 .mp-nav.is-scrolled > [data-name="Nav"] {
   align-items: flex-start;
   padding: 24px 24px 0;
@@ -184,7 +188,7 @@ a {
   }
   .mp-nav-measure {
     position: absolute;
-    left: 0;
+    left: -9999px;
     top: 0;
     display: flex;
     gap: 20px;
@@ -1045,7 +1049,9 @@ a.mp-giro-sitio-url {
     padding: 14px 16px 0 !important;
   }
   [data-name="Nav links"],
-  .mp-nav-more { display: none; }
+  .mp-nav-links,
+  .mp-nav-more,
+  .mp-nav-measure { display: none !important; }
   [data-name="Button · Quiero mi página"] { display: none !important; }
   #contacto button[data-name="Button · Quiero mi página"] { display: flex !important; }
   .mp-nav [data-name="Nav pill"],
