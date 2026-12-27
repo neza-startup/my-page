@@ -2853,36 +2853,28 @@ a.mp-giro-sitio-url {
 }
 
 .mp-demo-cal {
-  flex: none;
-  width: 680px;
+  flex: 1 1 680px;
+  width: min(680px, 100%);
+  max-width: 680px;
 }
 
 .mp-calendly-embed,
 .mp-demo-cal-placeholder {
-  position: relative;
   display: block;
   width: 100%;
-  overflow: hidden;
-  background: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 18px 40px rgba(17, 17, 17, 0.08);
+  background: transparent;
 }
 
 .mp-demo-cal-placeholder {
-  height: 602px;
+  height: 700px;
 }
 
 .mp-calendly-frame {
   display: block;
   width: 100%;
-  height: 100%;
+  height: 700px;
   border: 0;
-  background: #ffffff;
-}
-
-.mp-calendly-embed.is-crop .mp-calendly-frame {
-  position: absolute;
-  max-width: none;
+  background: transparent;
 }
 
 .mp-demo-overlay {
@@ -2892,7 +2884,7 @@ a.mp-giro-sitio-url {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 48px 32px;
+  padding: 24px;
   background: rgba(0, 0, 0, 0.48);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -2901,28 +2893,15 @@ a.mp-giro-sitio-url {
 .mp-demo-dialog {
   position: relative;
   display: flex;
-  width: min(960px, calc(100vw - 64px));
-  height: min(630px, calc(100vh - 96px));
-  max-height: 90vh;
+  width: min(1240px, calc(100vw - 48px));
+  height: auto;
+  min-height: min(720px, 92vh);
+  max-height: 92vh;
   overflow: hidden;
   background: #ffffff;
   border-radius: 24px;
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.22);
   outline: none;
-}
-
-.mp-demo-dialog-bar {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 3;
-}
-
-@media (min-width: 1100px) {
-  .mp-demo-dialog-bar {
-    right: auto;
-    left: 206px;
-  }
 }
 
 .mp-demo-close {
@@ -2961,10 +2940,17 @@ a.mp-giro-sitio-url {
   flex-direction: column;
   flex: none;
   box-sizing: border-box;
-  width: 256px;
-  padding: 28px 20px 22px;
+  width: 300px;
+  padding: 24px 22px 22px;
   background: #fafafa;
   border-right: 1px solid #e4e4e7;
+}
+
+.mp-demo-dialog-side-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .mp-demo-brand {
@@ -3029,6 +3015,7 @@ a.mp-giro-sitio-url {
 .mp-demo-dialog-wa {
   margin-top: auto;
   font-size: 13px;
+  white-space: nowrap;
 }
 
 .mp-demo-dialog-wa span {
@@ -3052,11 +3039,12 @@ a.mp-giro-sitio-url {
 
 .mp-demo-dialog-cal {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: stretch;
+  justify-content: stretch;
   flex: 1 1 auto;
   min-width: 0;
-  padding: 10px 12px 8px 4px;
+  min-height: 0;
+  padding: 0;
   overflow: auto;
   background: #ffffff;
 }
@@ -3065,10 +3053,11 @@ body.mp-demo-modal-open .mp-float {
   visibility: hidden;
 }
 
-.mp-demo-dialog-cal .mp-calendly-embed {
-  width: 680px;
-  border-radius: 0;
-  box-shadow: none;
+.mp-demo-dialog-cal .mp-calendly-embed,
+.mp-demo-dialog-cal .mp-calendly-frame {
+  width: 100%;
+  min-width: 900px;
+  min-height: 700px;
 }
 
 @media (max-width: 1079px) {
@@ -3112,20 +3101,17 @@ body.mp-demo-modal-open .mp-float {
   }
 
   .mp-demo-cal {
+    flex: none;
     width: 100%;
-  }
-
-  .mp-calendly-embed,
-  .mp-demo-cal-placeholder {
-    border-radius: 16px;
+    max-width: none;
   }
 
   .mp-demo-cal-placeholder {
-    height: 602px;
+    height: 700px;
   }
 }
 
-@media (max-width: 1099px) {
+@media (max-width: 1239px) {
   .mp-demo-overlay {
     align-items: stretch;
     padding: 12px;
@@ -3140,18 +3126,6 @@ body.mp-demo-modal-open .mp-float {
     border-radius: 20px;
   }
 
-  .mp-demo-dialog-bar {
-    position: relative;
-    top: auto;
-    right: auto;
-    z-index: 4;
-    display: flex;
-    justify-content: flex-end;
-    flex: none;
-    padding: 12px;
-    background: #fafafa;
-  }
-
   .mp-demo-dialog-body {
     flex-direction: column;
     overflow: auto;
@@ -3159,7 +3133,7 @@ body.mp-demo-modal-open .mp-float {
 
   .mp-demo-dialog-side {
     width: 100%;
-    padding: 8px 20px 24px;
+    padding: 16px 20px 24px;
     border-right: 0;
     border-bottom: 1px solid #e4e4e7;
   }
@@ -3179,8 +3153,11 @@ body.mp-demo-modal-open .mp-float {
     overflow: visible;
   }
 
-  .mp-demo-dialog-cal .mp-calendly-embed {
+  .mp-demo-dialog-cal .mp-calendly-embed,
+  .mp-demo-dialog-cal .mp-calendly-frame {
     width: 100%;
+    min-width: 0;
+    min-height: 700px;
   }
 }
 

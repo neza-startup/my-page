@@ -1,47 +1,28 @@
 import { useCallback, useRef, useState } from 'react'
 import CalendlyFrame from './CalendlyFrame.jsx'
 
-export const CALENDLY_CARD_WIDTH = 680
-export const CALENDLY_IFRAME_WIDTH = 1000
-export const CALENDLY_CROP_X = (CALENDLY_IFRAME_WIDTH - CALENDLY_CARD_WIDTH) / 2
-export const CALENDLY_CROP_Y = 66
-export const CALENDLY_CROP_BOTTOM = 30
-export const CALENDLY_CARD_HEIGHT = 602
-export const CALENDLY_PAGE_HEIGHT = CALENDLY_CARD_HEIGHT + CALENDLY_CROP_Y + CALENDLY_CROP_BOTTOM
+export const CALENDLY_MIN_HEIGHT = 700
 
 export default function CalendlyEmbed({
   title,
-  crop = false,
-  minHeight = CALENDLY_CARD_HEIGHT,
+  minHeight = CALENDLY_MIN_HEIGHT,
 }) {
   const frameRef = useRef(null)
-  const [pageHeight, setPageHeight] = useState(crop ? CALENDLY_PAGE_HEIGHT : minHeight)
+  const [pageHeight, setPageHeight] = useState(minHeight)
 
   const onHeight = useCallback((next) => {
     setPageHeight(next)
   }, [])
 
-  const visibleHeight = crop
-    ? Math.max(minHeight, pageHeight - CALENDLY_CROP_Y - CALENDLY_CROP_BOTTOM)
-    : Math.max(minHeight, pageHeight)
+  const height = Math.max(minHeight, pageHeight)
 
   return (
-    <div
-      className={crop ? 'mp-calendly-embed is-crop' : 'mp-calendly-embed'}
-      style={{ height: visibleHeight }}
-    >
+    <div className="mp-calendly-embed" style={{ height }}>
       <CalendlyFrame
         ref={frameRef}
         title={title}
         onHeight={onHeight}
-        style={crop ? {
-          width: CALENDLY_IFRAME_WIDTH,
-          height: Math.max(pageHeight, visibleHeight + CALENDLY_CROP_Y),
-          top: -CALENDLY_CROP_Y,
-          left: -CALENDLY_CROP_X,
-        } : {
-          height: visibleHeight,
-        }}
+        style={{ height }}
       />
     </div>
   )

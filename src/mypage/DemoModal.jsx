@@ -1,10 +1,10 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faArrowRight, faClock, faVideo, faWandMagicSparkles, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { NEZA_STAR_SRC } from './calendly.js'
 import { WHATSAPP_URL } from './contact.js'
-import CalendlyEmbed, { CALENDLY_CARD_HEIGHT } from './CalendlyEmbed.jsx'
+import CalendlyEmbed from './CalendlyEmbed.jsx'
 
 const DETAILS = [
   [faClock, '45 min'],
@@ -40,28 +40,11 @@ function lockBodyScroll() {
   }
 }
 
-function useDesktopModal() {
-  const [desktop, setDesktop] = useState(() => (
-    typeof window !== 'undefined' && window.matchMedia('(min-width: 1100px)').matches
-  ))
-
-  useEffect(() => {
-    const media = window.matchMedia('(min-width: 1100px)')
-    const sync = () => setDesktop(media.matches)
-    sync()
-    media.addEventListener('change', sync)
-    return () => media.removeEventListener('change', sync)
-  }, [])
-
-  return desktop
-}
-
 export default function DemoModal({ open, onClose }) {
   const titleId = useId()
   const dialogRef = useRef(null)
   const closeRef = useRef(null)
   const lastFocusRef = useRef(null)
-  const desktop = useDesktopModal()
 
   useEffect(() => {
     if (!open) return undefined
@@ -124,22 +107,22 @@ export default function DemoModal({ open, onClose }) {
         aria-labelledby={titleId}
         tabIndex={-1}
       >
-        <div className="mp-demo-dialog-bar">
-          <button
-            ref={closeRef}
-            type="button"
-            className="mp-demo-close"
-            aria-label="Cerrar"
-            onClick={onClose}
-          >
-            <FontAwesomeIcon icon={faXmark} />
-          </button>
-        </div>
         <div className="mp-demo-dialog-body">
           <aside className="mp-demo-dialog-side">
-            <div className="mp-demo-brand">
-              <img alt="" src={NEZA_STAR_SRC} width="18" height="18" />
-              <span>Neza Startup</span>
+            <div className="mp-demo-dialog-side-top">
+              <div className="mp-demo-brand">
+                <img alt="" src={NEZA_STAR_SRC} width="18" height="18" />
+                <span>Neza Startup</span>
+              </div>
+              <button
+                ref={closeRef}
+                type="button"
+                className="mp-demo-close"
+                aria-label="Cerrar"
+                onClick={onClose}
+              >
+                <FontAwesomeIcon icon={faXmark} />
+              </button>
             </div>
             <h2 id={titleId}>Agenda tu demo personalizada</h2>
             <p className="mp-demo-dialog-lead">
@@ -162,10 +145,7 @@ export default function DemoModal({ open, onClose }) {
             </a>
           </aside>
           <div className="mp-demo-dialog-cal">
-            <CalendlyEmbed
-              crop={desktop}
-              minHeight={CALENDLY_CARD_HEIGHT}
-            />
+            <CalendlyEmbed />
           </div>
         </div>
       </div>
