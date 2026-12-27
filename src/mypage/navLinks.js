@@ -25,4 +25,3 @@ export const NAV_MORE_LINKS = [
   ['#faq', 'Preguntas frecuentes'],
 ]
 
-export const NAV_PRIMARY_HREFS = new Set(NAV_PRIMARY_LINKS.map(([href]) => href))
