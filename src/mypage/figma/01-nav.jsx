@@ -4,8 +4,8 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons'
 import { NAV_CONTACT_LINK, NAV_LINKS, NAV_MORE_LINKS, NAV_PRIMARY_LINKS } from '../navLinks.js'
 import RightArrow from '../RightArrow.jsx'
+import { scrollToSection } from '../scrollToSection.js'
 
-const imgFaWhatsapp = '/mypage/01-nav/fa-whatsapp--171d38d5.svg';
 const imgStarNeza = '/mypage/01-nav/icon-star-neza.svg';
 const imgLinkOutline = '/mypage/01-nav/icon-link-outline.svg';
 const imgWhatsappGreen = '/mypage/01-nav/fa-whatsapp-green.svg';
@@ -160,11 +160,7 @@ export default function Nav() {
     event.preventDefault()
     setOpen(false)
     closeMore()
-    const target = document.querySelector(href)
-    if (!target) return
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
-    history.replaceState(null, '', href)
+    scrollToSection(href)
   }
 
   function goTop(event) {
@@ -268,15 +264,10 @@ export default function Nav() {
                   Agendar demo
                   <FontAwesomeIcon className="mp-nav-demo-arrow" icon={faArrowRight} />
                 </a>
-                <a href="https://wa.me/527774447232" target="_blank" rel="noreferrer" className="bg-[#111] content-stretch flex gap-[10px] items-center justify-center px-[18px] py-[11px] relative rounded-[999px] shrink-0" data-node-id="651:4403" data-name="Button · Quiero mi página">
+                <a href="#contacto" className="bg-[#111] content-stretch flex items-center justify-center px-[18px] py-[11px] relative rounded-[999px] shrink-0" data-node-id="651:4403" data-name="Button · Quiero mi página" onClick={(event) => goTo(event, '#contacto')}>
                   <p className="[word-break:break-word] font-semibold leading-[normal] not-italic relative shrink-0 text-[15px] text-white whitespace-nowrap" data-node-id="651:4407">
                     Quiero mi página
                   </p>
-                  <div className="overflow-clip relative shrink-0 size-[16px]" data-node-id="651:4404" data-name="Icon · FA whatsapp">
-                    <div className="absolute h-[14.005px] left-[1.87px] top-px w-[12.255px]" data-node-id="703:283" data-name="FA · whatsapp">
-                      <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgFaWhatsapp} />
-                    </div>
-                  </div>
                 </a>
               </div>
               <a
