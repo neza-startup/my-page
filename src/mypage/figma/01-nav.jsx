@@ -213,6 +213,15 @@ export default function Nav() {
                     {label}
                   </a>
                 ))}
+                <a
+                  className="mp-nav-contact relative shrink-0"
+                  href={NAV_CONTACT_LINK[0]}
+                  tabIndex={scrolled ? -1 : undefined}
+                  aria-hidden={scrolled ? true : undefined}
+                  onClick={(event) => goTo(event, NAV_CONTACT_LINK[0])}
+                >
+                  {NAV_CONTACT_LINK[1]}
+                </a>
                 <div
                   className="mp-nav-more"
                   ref={moreRef}
@@ -247,13 +256,6 @@ export default function Nav() {
                     ))}
                   </div>
                 </div>
-                <a
-                  className="mp-nav-contact"
-                  href={NAV_CONTACT_LINK[0]}
-                  onClick={(event) => goTo(event, NAV_CONTACT_LINK[0])}
-                >
-                  {NAV_CONTACT_LINK[1]}
-                </a>
               </div>
               <div className="mp-nav-actions">
                 <a
