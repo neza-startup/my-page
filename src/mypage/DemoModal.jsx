@@ -143,7 +143,7 @@ export default function DemoModal({ open, onClose }) {
             </a>
           </aside>
           <div className="mp-demo-dialog-cal">
-            <CalendlyEmbed />
+            <CalendlyEmbed minHeight={668} />
           </div>
         </div>
       </div>
