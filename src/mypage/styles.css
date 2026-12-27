@@ -2928,16 +2928,19 @@ a.mp-giro-sitio-url {
 
 .mp-demo-dialog-bar {
   position: absolute;
-  top: 0;
-  right: 0;
-  z-index: 20;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+}
+
+@media (min-width: 1100px) {
+  .mp-demo-dialog-bar {
+    right: auto;
+    left: 206px;
+  }
 }
 
 .mp-demo-close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 20;
   display: inline-flex;
   align-items: center;
   justify-content: center;
