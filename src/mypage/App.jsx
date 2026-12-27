@@ -77,32 +77,10 @@ export default function App() {
 
   return (
     <>
-      <div
-        className="mp-nav-blur"
-        aria-hidden="true"
-        ref={(node) => {
-          if (!node) return
-          const fade = 'linear-gradient(180deg, #000 0%, #000 40%, rgba(0,0,0,0.45) 72%, transparent 100%)'
-          node.style.setProperty('backdrop-filter', 'blur(12px)')
-          node.style.setProperty('-webkit-backdrop-filter', 'blur(12px)')
-          node.style.setProperty('mask-image', fade)
-          node.style.setProperty('-webkit-mask-image', fade)
-          node.style.setProperty('background', 'linear-gradient(180deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.48) 55%, rgba(255,255,255,0) 100%)')
-        }}
-        style={{
-          backdropFilter: 'blur(12px)',
-          WebkitBackdropFilter: 'blur(12px)',
-          maskImage: 'linear-gradient(180deg, #000 0%, #000 40%, rgba(0,0,0,0.45) 72%, transparent 100%)',
-          WebkitMaskImage: 'linear-gradient(180deg, #000 0%, #000 40%, rgba(0,0,0,0.45) 72%, transparent 100%)',
-          background: 'linear-gradient(180deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.48) 55%, rgba(255,255,255,0) 100%)',
-        }}
-      />
+      <a className="mp-skip" href="#que-incluye">Saltar al contenido</a>
+      <Nav />
       <div className="mp-scale">
         <div className="mp-canvas" ref={canvasRef}>
-          <a className="mp-skip" href="#que-incluye">Saltar al contenido</a>
-          <Section className="mp-nav" height={90}>
-            <Nav />
-          </Section>
           <Section id="inicio" height={1595}><Hero /><HeroMobile /></Section>
           <Section height={76}><Marquee /></Section>
           <Section height={607}><Problema /></Section>
