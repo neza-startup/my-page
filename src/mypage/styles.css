@@ -2859,27 +2859,27 @@ a.mp-giro-sitio-url {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #25d366;
+  color: #1faf55;
   font-weight: 500;
 }
 
 .mp-demo-wa-brand svg {
   width: 15px;
   height: 15px;
-  color: #25d366;
+  color: #1faf55;
 }
 
 .mp-demo-wa-brand .mp-external-arrow {
   width: 0.82em;
   height: 0.82em;
   margin-left: 0;
-  color: #25d366;
+  color: #1faf55;
 }
 
 .mp-demo-wa:hover .mp-demo-wa-brand,
 .mp-demo-wa:hover .mp-demo-wa-brand svg,
 .mp-demo-wa:hover .mp-demo-wa-brand .mp-external-arrow {
-  color: #1ebe57;
+  color: #189447;
 }
 
 .mp-demo-cal {
