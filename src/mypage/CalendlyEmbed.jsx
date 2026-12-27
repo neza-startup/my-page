@@ -6,6 +6,7 @@ export const CALENDLY_MIN_HEIGHT = 700
 export default function CalendlyEmbed({
   title,
   minHeight = CALENDLY_MIN_HEIGHT,
+  heightPad = 8,
 }) {
   const frameRef = useRef(null)
   const [pageHeight, setPageHeight] = useState(minHeight)
@@ -14,7 +15,7 @@ export default function CalendlyEmbed({
     setPageHeight(next)
   }, [])
 
-  const height = Math.max(minHeight, pageHeight + 8)
+  const height = Math.max(minHeight, pageHeight + heightPad)
 
   return (
     <div className="mp-calendly-embed" style={{ height }}>
