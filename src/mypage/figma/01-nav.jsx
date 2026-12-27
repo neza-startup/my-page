@@ -24,7 +24,7 @@ function applyBlurStyles(node) {
   node.style.setProperty('background', BLUR_BG)
 }
 
-export default function Nav() {
+export default function Nav({ onAgendarDemo }) {
   const [open, setOpen] = useState(false)
   const [moreOpen, setMoreOpen] = useState(false)
   const [morePinned, setMorePinned] = useState(false)
@@ -172,6 +172,13 @@ export default function Nav() {
     history.replaceState(null, '', window.location.pathname + window.location.search)
   }
 
+  function openDemo(event) {
+    event.preventDefault()
+    setOpen(false)
+    closeMore()
+    onAgendarDemo?.()
+  }
+
   const navClass = ['mp-nav', open ? 'is-open' : '', scrolled ? 'is-scrolled' : ''].filter(Boolean).join(' ')
 
   return (
@@ -255,11 +262,11 @@ export default function Nav() {
               </div>
               <div className="mp-nav-actions">
                 <a
-                  href="#contacto"
+                  href="#demo"
                   className="mp-nav-demo"
                   data-node-id="1369:1468"
                   data-name="Button · Agendar demo"
-                  onClick={(event) => goTo(event, '#contacto')}
+                  onClick={openDemo}
                 >
                   Agendar demo
                   <FontAwesomeIcon className="mp-nav-demo-arrow" icon={faArrowRight} />
@@ -310,7 +317,7 @@ export default function Nav() {
             ))}
             <div className="mp-nav-panel-foot">
               <span>¿Tienes un negocio?</span>
-              <a href="#contacto" onClick={(event) => goTo(event, '#contacto')}>
+              <a href="#demo" onClick={openDemo}>
                 Agendar demo
                 <img alt="" src={imgFaArrowRight} width="14" height="14" />
               </a>

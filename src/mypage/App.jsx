@@ -1,8 +1,10 @@
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { WHATSAPP_URL } from './contact.js'
 import { bindPersonalizada } from './personalizada.js'
 import Nav from './figma/01-nav.jsx'
+import DemoModal from './DemoModal.jsx'
+import DemoSection from './DemoSection.jsx'
 import Hero from './Hero.jsx'
 import Marquee from './figma/03-marquee.jsx'
 import Problema from './Problema.jsx'
@@ -38,6 +40,9 @@ function Section({ id, height, children, className = '' }) {
 
 export default function App() {
   const canvasRef = useRef(null)
+  const [demoOpen, setDemoOpen] = useState(false)
+  const openDemo = useCallback(() => setDemoOpen(true), [])
+  const closeDemo = useCallback(() => setDemoOpen(false), [])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -78,7 +83,7 @@ export default function App() {
   return (
     <>
       <a className="mp-skip" href="#que-incluye">Saltar al contenido</a>
-      <Nav />
+      <Nav onAgendarDemo={openDemo} />
       <div className="mp-scale">
         <div className="mp-canvas" ref={canvasRef}>
           <Section id="inicio" height={1595}><Hero /><HeroMobile /></Section>
@@ -94,6 +99,7 @@ export default function App() {
           <Section height={922.5}><Mosaico /><MosaicoMobile /></Section>
           <Section id="contacto"><Formulario /></Section>
           <Section height={728}><ModulosIconos /><IconosMobile /></Section>
+          <Section id="demo" className="mp-demo-section"><DemoSection /></Section>
           <Section id="faq"><Faq /></Section>
           <Section height={512}><Cotizacion /></Section>
           <Section className="mp-footer-section"><FooterWide /><FooterMobile /></Section>
@@ -105,6 +111,7 @@ export default function App() {
         </a>,
         document.body,
       )}
+      <DemoModal open={demoOpen} onClose={closeDemo} />
     </>
   )
 }
