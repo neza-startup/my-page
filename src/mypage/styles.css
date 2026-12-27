@@ -2775,7 +2775,7 @@ a.mp-giro-sitio-url {
   box-sizing: border-box;
   width: min(1200px, 100%);
   margin: 0 auto;
-  padding: 104px 0 88px;
+  padding: 5px 0 40px;
   background: #ffffff;
   scroll-margin-top: 108px;
 }
@@ -3095,7 +3095,7 @@ body.mp-demo-modal-open .mp-float {
     align-items: stretch;
     gap: 28px;
     width: 100%;
-    padding: 56px 20px 48px;
+    padding: 3px 20px 22px;
   }
 
   .mp-demo-copy {
