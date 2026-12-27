@@ -6,7 +6,6 @@ import { goToSection } from '../scrollToSection.js'
 const pin = '/mypage/02-hero/fa-location-dot--da124ef0.svg'
 const palette = '/mypage/02-hero/fa-palette--f9f3605c.svg'
 const grid = '/mypage/02-hero/fa-table-cells-large--d54fee4a.svg'
-const wa = '/mypage/02-hero/fa-whatsapp--28e82642.svg'
 const arrow = '/mypage/02-hero/fa-arrow-right--0dc36a05.svg'
 const waSticker = '/mypage/02-hero/fa-whatsapp--6d819d8c.svg'
 const catalogIcon = '/mypage/02-hero/fa-table-cells-large--c9270fd3.svg'
@@ -93,7 +92,6 @@ export default function HeroMobile() {
         <div className="mp-m-ctas">
           <a className="mp-m-cta mp-m-cta-dark" href="#contacto" onClick={(event) => goToSection(event, '#contacto')}>
             <span className="mp-m-nowrap">Quiero mi página</span>
-            <Glyph src={wa} className="mp-m-cta-icon" />
           </a>
           <a className="mp-m-cta mp-m-cta-light" href="#ejemplos">
             <span className="mp-m-nowrap">Ver ejemplos</span>
