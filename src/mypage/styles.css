@@ -146,7 +146,7 @@ a {
 
 .mp-nav.is-scrolled [data-name="Nav pill"] {
   width: 100%;
-  max-width: min(1160px, 100%);
+  max-width: min(1270px, 100%);
   height: 67px;
   padding: 12px 12px 12px 24px;
   border-radius: 999px;
@@ -258,6 +258,10 @@ a {
   .mp-nav-more-menu a:hover {
     background: #f4f4f5;
   }
+  .mp-nav-demo:hover {
+    background: #f4f4f5;
+    border-color: #d4d4d8;
+  }
 }
 
 .mp-nav-blur {
@@ -281,6 +285,11 @@ a {
   opacity: 1;
 }
 
+.mp-nav-ctas,
+.mp-nav-demo {
+  display: none;
+}
+
 .mp-burger,
 .mp-nav-panel,
 .mp-nav-lockup,
@@ -289,6 +298,43 @@ a {
 }
 
 @media (min-width: 1080px) {
+  .mp-nav-ctas {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+  }
+  .mp-nav-demo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-sizing: border-box;
+    height: 41px;
+    padding: 0 14px 0 16px;
+    border: 1px solid #e4e4e7;
+    border-radius: 9999px;
+    background: #ffffff;
+    color: #111111;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 17px;
+    text-decoration: none;
+    white-space: nowrap;
+    flex: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .mp-nav-demo-arrow {
+    display: block;
+    width: 14px;
+    height: 14px;
+  }
+  .mp-nav [data-name="Button · Quiero mi página"] {
+    box-sizing: border-box;
+    height: 41px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
   .mp-nav-lockup {
     display: flex;
     align-items: center;
@@ -1028,6 +1074,8 @@ a.mp-giro-sitio-url {
   [data-name="Nav links"],
   .mp-nav-links,
   .mp-nav-more { display: none !important; }
+  .mp-nav-ctas,
+  .mp-nav-demo,
   [data-name="Button · Quiero mi página"] { display: none !important; }
   #contacto button[data-name="Button · Quiero mi página"] { display: flex !important; }
   .mp-nav [data-name="Nav pill"],
