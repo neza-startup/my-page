@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faArrowRight, faClock, faVideo, faWandMagicSparkles, faXmark } from '@fortawesome/free-solid-svg-icons'
@@ -40,11 +40,28 @@ function lockBodyScroll() {
   }
 }
 
+function useDesktopModal() {
+  const [desktop, setDesktop] = useState(() => (
+    typeof window !== 'undefined' && window.matchMedia('(min-width: 1100px)').matches
+  ))
+
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 1100px)')
+    const sync = () => setDesktop(media.matches)
+    sync()
+    media.addEventListener('change', sync)
+    return () => media.removeEventListener('change', sync)
+  }, [])
+
+  return desktop
+}
+
 export default function DemoModal({ open, onClose }) {
   const titleId = useId()
   const dialogRef = useRef(null)
   const closeRef = useRef(null)
   const lastFocusRef = useRef(null)
+  const desktop = useDesktopModal()
 
   useEffect(() => {
     if (!open) return undefined
@@ -143,7 +160,7 @@ export default function DemoModal({ open, onClose }) {
             </a>
           </aside>
           <div className="mp-demo-dialog-cal">
-            <CalendlyEmbed minHeight={668} />
+            <CalendlyEmbed fill={desktop} minHeight={700} />
           </div>
         </div>
       </div>
