@@ -8,7 +8,6 @@ import { scrollToSection } from '../scrollToSection.js'
 
 const imgStarNeza = '/mypage/01-nav/icon-star-neza.svg';
 const imgLinkOutline = '/mypage/01-nav/icon-link-outline.svg';
-const imgWhatsappGreen = '/mypage/01-nav/fa-whatsapp-green.svg';
 const imgFaChevronDown = '/mypage/01-nav/fa-chevron-down.svg';
 const imgFaArrowRight = '/mypage/01-nav/fa-arrow-right.svg';
 
@@ -278,13 +277,11 @@ export default function Nav({ onAgendarDemo }) {
                 </a>
               </div>
               <a
-                className="mp-nav-wa"
-                href="https://wa.me/527774447232"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Quiero mi página por WhatsApp"
+                href="#contacto"
+                className="mp-nav-cta-mobile"
+                onClick={(event) => goTo(event, '#contacto')}
               >
-                <img alt="" src={imgWhatsappGreen} width="13.7864" height="15.7559" />
+                Quiero mi página
               </a>
               <button
                 type="button"
