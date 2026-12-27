@@ -1156,7 +1156,8 @@ a.mp-giro-sitio-url {
     right: 12px;
     z-index: 50;
     flex-direction: column;
-    padding: 8px;
+    padding: 8px 8px 0;
+    overflow: hidden;
     background: #FFFFFF;
     border: 1px solid #E4E4E7;
     border-radius: 22px;
@@ -1194,9 +1195,49 @@ a.mp-giro-sitio-url {
     text-decoration: none;
     border-radius: 12px;
   }
+  .mp-nav-panel-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: calc(100% + 16px);
+    min-height: 52px;
+    margin: 8px -8px 0;
+    padding: 0 20px 0 22px;
+    border-top: 1px solid #EFEFF1;
+    background: #F9FAFB;
+  }
+  .mp-nav-panel-foot > span {
+    color: #71717A;
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: normal;
+    white-space: nowrap;
+  }
+  .mp-nav-panel-foot a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    width: auto;
+    padding: 0;
+    border-radius: 0;
+    color: #111111;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: normal;
+    white-space: nowrap;
+  }
+  .mp-nav-panel-foot a img {
+    display: block;
+    width: 14px;
+    height: 14px;
+    flex: none;
+  }
 }
 @media (max-width: 1079px) and (hover: hover) and (pointer: fine) {
   .mp-nav-panel a:hover { background: #f4f4f5; }
+  .mp-nav-panel-foot a:hover { background: transparent; }
 }
 @media (max-width: 1079px) {
   .slot-ctas > *,
