@@ -1,10 +1,12 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faArrowRight, faClock, faVideo, faWandMagicSparkles, faXmark } from '@fortawesome/free-solid-svg-icons'
+import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
+import { faClock, faVideo, faWandMagicSparkles, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { NEZA_STAR_SRC } from './calendly.js'
 import { WHATSAPP_URL } from './contact.js'
 import CalendlyEmbed, { CALENDLY_CARD_HEIGHT } from './CalendlyEmbed.jsx'
+import ExternalArrow from './ExternalArrow.jsx'
 
 const DETAILS = [
   [faClock, '45 min'],
@@ -153,11 +155,15 @@ export default function DemoModal({ open, onClose }) {
                 </li>
               ))}
             </ul>
-            <a className="mp-demo-wa mp-demo-dialog-wa" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+            <a className="mp-demo-wa mp-demo-dialog-wa" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
               <span>
-                ¿Dudas? Escríbenos por WhatsApp
+                ¿Dudas? Escríbenos por
                 {' '}
-                <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
+                <span className="mp-demo-wa-brand">
+                  <span className="mp-demo-wa-name">WhatsApp</span>
+                  <FontAwesomeIcon icon={faWhatsapp} aria-hidden="true" />
+                  <ExternalArrow />
+                </span>
               </span>
             </a>
           </aside>
