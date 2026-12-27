@@ -2784,7 +2784,7 @@ a.mp-giro-sitio-url {
   flex: 0 0 440px;
   width: 440px;
   max-width: 440px;
-  padding-top: 161px;
+  padding-top: 145px;
 }
 
 .mp-demo-copy h2 {
@@ -2853,6 +2853,7 @@ a.mp-giro-sitio-url {
   font-weight: 500;
   line-height: 1.4;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .mp-demo-wa-brand {
@@ -2861,6 +2862,14 @@ a.mp-giro-sitio-url {
   gap: 5px;
   color: #1faf55;
   font-weight: 500;
+}
+
+.mp-demo-wa-name {
+  text-decoration: none;
+}
+
+.mp-demo-wa:hover .mp-demo-wa-name {
+  text-decoration: underline;
 }
 
 .mp-demo-wa-brand svg {

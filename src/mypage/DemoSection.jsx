@@ -50,10 +50,10 @@ export default function DemoSection() {
             </li>
           ))}
         </ul>
-        <a className="mp-demo-wa" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+        <a className="mp-demo-wa" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
           <span>¿Prefieres mandarnos mensaje?</span>
           <span className="mp-demo-wa-brand">
-            WhatsApp
+            <span className="mp-demo-wa-name">WhatsApp</span>
             <FontAwesomeIcon icon={faWhatsapp} aria-hidden="true" />
             <ExternalArrow />
           </span>

@@ -155,12 +155,12 @@ export default function DemoModal({ open, onClose }) {
                 </li>
               ))}
             </ul>
-            <a className="mp-demo-wa mp-demo-dialog-wa" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+            <a className="mp-demo-wa mp-demo-dialog-wa" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
               <span>
                 ¿Dudas? Escríbenos por
                 {' '}
                 <span className="mp-demo-wa-brand">
-                  WhatsApp
+                  <span className="mp-demo-wa-name">WhatsApp</span>
                   <FontAwesomeIcon icon={faWhatsapp} aria-hidden="true" />
                   <ExternalArrow />
                 </span>
