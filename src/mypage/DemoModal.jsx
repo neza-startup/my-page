@@ -107,22 +107,20 @@ export default function DemoModal({ open, onClose }) {
         aria-labelledby={titleId}
         tabIndex={-1}
       >
+        <button
+          ref={closeRef}
+          type="button"
+          className="mp-demo-close"
+          aria-label="Cerrar"
+          onClick={onClose}
+        >
+          <FontAwesomeIcon icon={faXmark} />
+        </button>
         <div className="mp-demo-dialog-body">
           <aside className="mp-demo-dialog-side">
-            <div className="mp-demo-dialog-side-top">
-              <div className="mp-demo-brand">
-                <img alt="" src={NEZA_STAR_SRC} width="18" height="18" />
-                <span>Neza Startup</span>
-              </div>
-              <button
-                ref={closeRef}
-                type="button"
-                className="mp-demo-close"
-                aria-label="Cerrar"
-                onClick={onClose}
-              >
-                <FontAwesomeIcon icon={faXmark} />
-              </button>
+            <div className="mp-demo-brand">
+              <img alt="" src={NEZA_STAR_SRC} width="18" height="18" />
+              <span>Neza Startup</span>
             </div>
             <h2 id={titleId}>Agenda tu demo personalizada</h2>
             <p className="mp-demo-dialog-lead">
