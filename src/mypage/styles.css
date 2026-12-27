@@ -136,7 +136,12 @@ a {
   gap: 20px;
   width: min(1360px, calc(100% - 16px));
   height: 100%;
+  flex-wrap: nowrap;
   transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), gap 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mp-nav-actions {
+  display: none;
 }
 
 .mp-nav.is-scrolled > [data-name="Nav"] {
@@ -146,7 +151,7 @@ a {
 
 .mp-nav.is-scrolled [data-name="Nav pill"] {
   width: 100%;
-  max-width: min(1160px, 100%);
+  max-width: min(1172px, 100%);
   height: 67px;
   padding: 12px 12px 12px 24px;
   border-radius: 999px;
@@ -157,31 +162,51 @@ a {
 
 .mp-nav.is-scrolled .mp-nav-inner {
   width: 100%;
-  gap: 28px;
+  gap: 20px;
 }
 
 @media (min-width: 1080px) {
   .mp-nav-links {
+    --mp-nav-link-gap: 16px;
     position: static;
     transform: none;
     left: auto;
     top: auto;
-    gap: 16px;
+    gap: var(--mp-nav-link-gap);
     color: #5e5750;
     font-size: 15px;
     font-weight: 500;
     line-height: 1.2;
   }
   .mp-nav.is-scrolled .mp-nav-links {
-    gap: 16px;
+    --mp-nav-link-gap: 16px;
+    gap: var(--mp-nav-link-gap);
     font-size: 15px;
   }
   .mp-nav-links > a {
     text-decoration: none;
     color: inherit;
   }
+  .mp-nav-contact {
+    display: inline-flex;
+    align-items: center;
+    overflow: hidden;
+    max-width: 8rem;
+    opacity: 1;
+    transition:
+      opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      max-width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      margin 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .mp-nav.is-scrolled .mp-nav-contact {
+    max-width: 0;
+    margin-left: calc(var(--mp-nav-link-gap) * -1);
+    opacity: 0;
+    pointer-events: none;
+  }
   .mp-nav-links {
-    min-width: 0;
+    flex: none;
+    min-width: auto;
   }
   .mp-nav-more {
     position: relative;
@@ -258,6 +283,11 @@ a {
   .mp-nav-more-menu a:hover {
     background: #f4f4f5;
   }
+  .mp-nav-demo:hover {
+    background: #f4f4f5;
+    border-color: #d4d4d8;
+    filter: none;
+  }
 }
 
 .mp-nav-blur {
@@ -289,6 +319,41 @@ a {
 }
 
 @media (min-width: 1080px) {
+  .mp-nav-actions {
+    display: flex;
+    align-items: center;
+    flex: none;
+    gap: 10px;
+  }
+  .mp-nav-demo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex: none;
+    box-sizing: border-box;
+    height: 41px;
+    padding: 0 14px 0 16px;
+    border: 1px solid #e4e4e7;
+    border-radius: 9999px;
+    background: #ffffff;
+    color: #111111;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 17px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .mp-nav-demo-arrow {
+    display: block;
+    width: 12px;
+    height: 12px;
+  }
+  .mp-nav [data-name="Button · Quiero mi página"] {
+    height: 41px;
+    box-sizing: border-box;
+  }
   .mp-nav-lockup {
     display: flex;
     align-items: center;
@@ -955,20 +1020,80 @@ a.mp-giro-sitio-url {
 .sticker-llegar { animation-delay: 550ms; }
 .sticker-resenas { animation-delay: 650ms; }
 
-@media (min-width: 1080px) and (max-width: 1279px) {
+@media (min-width: 1280px) and (max-width: 1439px) {
   .mp-nav.is-scrolled > [data-name="Nav"] {
-    padding: 20px 16px 0;
+    padding: 20px 12px 0;
   }
-  .mp-nav-inner,
   .mp-nav.is-scrolled .mp-nav-inner {
     gap: 16px;
   }
   .mp-nav.is-scrolled [data-name="Nav pill"] {
-    padding: 12px 10px 12px 16px;
+    max-width: min(1112px, 100%);
+    padding: 12px 10px 12px 18px;
+  }
+  .mp-nav.is-scrolled .mp-nav-links {
+    --mp-nav-link-gap: 12px;
+    gap: var(--mp-nav-link-gap);
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1080px) and (max-width: 1279px) {
+  .mp-nav.is-scrolled > [data-name="Nav"] {
+    padding: 16px 8px 0;
+  }
+  .mp-nav-inner,
+  .mp-nav.is-scrolled .mp-nav-inner {
+    gap: 12px;
+  }
+  .mp-nav.is-scrolled [data-name="Nav pill"] {
+    max-width: 100%;
+    padding: 12px 8px 12px 12px;
   }
   .mp-nav-links,
   .mp-nav.is-scrolled .mp-nav-links {
-    gap: 12px;
+    --mp-nav-link-gap: 10px;
+    gap: var(--mp-nav-link-gap);
+    font-size: 13.5px;
+  }
+  .mp-nav-demo {
+    padding: 0 12px 0 14px;
+    font-size: 13.5px;
+  }
+  .mp-nav [data-name="Button · Quiero mi página"] {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+
+@media (min-width: 1080px) and (max-width: 1199px) {
+  .mp-nav-inner,
+  .mp-nav.is-scrolled .mp-nav-inner {
+    gap: 8px;
+  }
+  .mp-nav-links,
+  .mp-nav.is-scrolled .mp-nav-links {
+    --mp-nav-link-gap: 8px;
+    gap: var(--mp-nav-link-gap);
+    font-size: 13px;
+  }
+  .mp-nav-neza,
+  .mp-nav-mypage {
+    font-size: 16px;
+  }
+  .mp-nav-divider {
+    margin: 0 10px;
+  }
+  .mp-nav-demo {
+    padding: 0 10px 0 12px;
+    font-size: 13px;
+  }
+  .mp-nav [data-name="Button · Quiero mi página"] {
+    gap: 8px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .mp-nav [data-name="Button · Quiero mi página"] p {
     font-size: 14px;
   }
 }
@@ -1027,7 +1152,10 @@ a.mp-giro-sitio-url {
   }
   [data-name="Nav links"],
   .mp-nav-links,
-  .mp-nav-more { display: none !important; }
+  .mp-nav-more,
+  .mp-nav-contact { display: none !important; }
+  .mp-nav-actions,
+  .mp-nav-demo { display: none !important; }
   [data-name="Button · Quiero mi página"] { display: none !important; }
   #contacto button[data-name="Button · Quiero mi página"] { display: flex !important; }
   .mp-nav [data-name="Nav pill"],
