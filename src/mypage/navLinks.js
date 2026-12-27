@@ -15,13 +15,14 @@ export const NAV_PRIMARY_LINKS = [
   ['#ejemplos', 'Ejemplos'],
   ['#como-funciona', 'Cómo funciona'],
   ['#precios', 'Planes y precios'],
-  ['#contacto', 'Contáctanos'],
 ]
 
 export const NAV_MORE_LINKS = [
   ['#personalizacion', 'Diseño personalizado'],
   ['#ventajas', 'Ventajas y beneficios'],
   ['#testimonios', 'Testimonios'],
+  ['#contacto', 'Contáctanos'],
   ['#faq', 'Preguntas frecuentes'],
 ]
 
+export const NAV_CONTACT_LINK = ['#contacto', 'Contáctanos']
