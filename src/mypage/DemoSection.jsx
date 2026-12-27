@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faArrowRight, faCheck } from '@fortawesome/free-solid-svg-icons'
 import { WHATSAPP_URL } from './contact.js'
-import CalendlyFrame from './CalendlyFrame.jsx'
+import CalendlyEmbed, { CALENDLY_CARD_HEIGHT } from './CalendlyEmbed.jsx'
 
 const CHECKS = [
   'Vemos cómo funcionaría para tu negocio',
@@ -10,8 +10,25 @@ const CHECKS = [
   'Agenda la reunión sin compromiso',
 ]
 
+function useDesktopDemo() {
+  const [desktop, setDesktop] = useState(() => (
+    typeof window !== 'undefined' && window.matchMedia('(min-width: 1080px)').matches
+  ))
+
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 1080px)')
+    const sync = () => setDesktop(media.matches)
+    sync()
+    media.addEventListener('change', sync)
+    return () => media.removeEventListener('change', sync)
+  }, [])
+
+  return desktop
+}
+
 export default function DemoSection() {
   const rootRef = useRef(null)
+  const desktop = useDesktopDemo()
   const [embedReady, setEmbedReady] = useState(() => typeof IntersectionObserver === 'undefined')
 
   useEffect(() => {
@@ -41,7 +58,9 @@ export default function DemoSection() {
         <ul className="mp-demo-checks">
           {CHECKS.map((item) => (
             <li key={item}>
-              <FontAwesomeIcon icon={faCheck} aria-hidden="true" />
+              <span className="mp-demo-check" aria-hidden="true">
+                <FontAwesomeIcon icon={faCheck} />
+              </span>
               <span>{item}</span>
             </li>
           ))}
@@ -51,11 +70,15 @@ export default function DemoSection() {
           <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
         </a>
       </div>
-      <div className="mp-demo-card">
+      <div className="mp-demo-cal">
         {embedReady ? (
-          <CalendlyFrame title="Selecciona día y hora para tu demo" />
+          <CalendlyEmbed
+            title="Selecciona día y hora para tu demo"
+            crop={desktop}
+            minHeight={CALENDLY_CARD_HEIGHT}
+          />
         ) : (
-          <div className="mp-demo-card-placeholder" aria-hidden="true" />
+          <div className="mp-demo-cal-placeholder" aria-hidden="true" />
         )}
       </div>
     </div>

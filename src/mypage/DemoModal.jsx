@@ -1,9 +1,10 @@
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faClock, faVideo, faWandMagicSparkles, faXmark } from '@fortawesome/free-solid-svg-icons'
+import { faArrowRight, faClock, faVideo, faWandMagicSparkles, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { NEZA_STAR_SRC } from './calendly.js'
-import CalendlyFrame from './CalendlyFrame.jsx'
+import { WHATSAPP_URL } from './contact.js'
+import CalendlyEmbed, { CALENDLY_CARD_HEIGHT } from './CalendlyEmbed.jsx'
 
 const DETAILS = [
   [faClock, '45 min'],
@@ -20,6 +21,7 @@ function lockBodyScroll() {
     top: body.style.top,
     width: body.style.width,
     htmlOverflow: documentElement.style.overflow,
+    htmlScrollBehavior: documentElement.style.scrollBehavior,
   }
   body.style.overflow = 'hidden'
   body.style.position = 'fixed'
@@ -32,8 +34,26 @@ function lockBodyScroll() {
     body.style.top = previous.top
     body.style.width = previous.width
     documentElement.style.overflow = previous.htmlOverflow
-    window.scrollTo(0, scrollY)
+    documentElement.style.scrollBehavior = 'auto'
+    window.scrollTo({ top: scrollY, left: 0, behavior: 'instant' })
+    documentElement.style.scrollBehavior = previous.htmlScrollBehavior
   }
+}
+
+function useDesktopModal() {
+  const [desktop, setDesktop] = useState(() => (
+    typeof window !== 'undefined' && window.matchMedia('(min-width: 1100px)').matches
+  ))
+
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 1100px)')
+    const sync = () => setDesktop(media.matches)
+    sync()
+    media.addEventListener('change', sync)
+    return () => media.removeEventListener('change', sync)
+  }, [])
+
+  return desktop
 }
 
 export default function DemoModal({ open, onClose }) {
@@ -41,6 +61,7 @@ export default function DemoModal({ open, onClose }) {
   const dialogRef = useRef(null)
   const closeRef = useRef(null)
   const lastFocusRef = useRef(null)
+  const desktop = useDesktopModal()
 
   useEffect(() => {
     if (!open) return undefined
@@ -49,7 +70,7 @@ export default function DemoModal({ open, onClose }) {
     document.body.classList.add('mp-demo-modal-open')
     const unlock = lockBodyScroll()
     const frame = window.requestAnimationFrame(() => {
-      closeRef.current?.focus()
+      dialogRef.current?.focus()
     })
 
     function onKey(event) {
@@ -101,6 +122,7 @@ export default function DemoModal({ open, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
+        tabIndex={-1}
       >
         <div className="mp-demo-dialog-bar">
           <button
@@ -131,10 +153,19 @@ export default function DemoModal({ open, onClose }) {
                 </li>
               ))}
             </ul>
-            <p className="mp-demo-dialog-foot">Cuernavaca y CDMX · Horario Ciudad de México</p>
+            <a className="mp-demo-wa mp-demo-dialog-wa" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+              <span>
+                ¿Dudas? Escríbenos por WhatsApp
+                {' '}
+                <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
+              </span>
+            </a>
           </aside>
           <div className="mp-demo-dialog-cal">
-            <CalendlyFrame />
+            <CalendlyEmbed
+              crop={desktop}
+              minHeight={CALENDLY_CARD_HEIGHT}
+            />
           </div>
         </div>
       </div>

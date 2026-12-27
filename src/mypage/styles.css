@@ -2767,61 +2767,72 @@ a.mp-giro-sitio-url {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 36px;
+  gap: 40px;
   box-sizing: border-box;
-  width: 100%;
-  padding: 88px 48px 80px;
+  width: min(1160px, 100%);
+  margin: 0 auto;
+  padding: 80px 0 88px;
   background: #ffffff;
 }
 
 .mp-demo-copy {
-  flex: 1 1 360px;
-  max-width: 400px;
+  flex: 0 0 440px;
+  width: 440px;
+  max-width: 440px;
 }
 
 .mp-demo-copy h2 {
   margin: 0;
   color: #14110f;
-  font-size: 44px;
+  font-size: 38px;
   font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -1.2px;
+  line-height: 1.12;
+  letter-spacing: -0.9px;
 }
 
 .mp-demo-lead {
-  margin: 18px 0 0;
-  max-width: 460px;
-  color: #5e5750;
-  font-size: 17px;
+  margin: 16px 0 0;
+  max-width: 420px;
+  color: #6b6560;
+  font-size: 16px;
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .mp-demo-checks {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin: 28px 0 0;
+  margin: 24px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .mp-demo-checks li {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
-  color: #14110f;
-  font-size: 16px;
+  color: #3f3a36;
+  font-size: 15px;
   font-weight: 500;
   line-height: 1.4;
 }
 
-.mp-demo-checks svg {
-  width: 14px;
-  height: 14px;
-  margin-top: 4px;
-  color: #14110f;
+.mp-demo-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #f4f4f5;
+  color: #52525b;
+}
+
+.mp-demo-check svg {
+  width: 10px;
+  height: 10px;
 }
 
 .mp-demo-wa {
@@ -2829,7 +2840,7 @@ a.mp-giro-sitio-url {
   align-items: center;
   gap: 8px;
   margin-top: 22px;
-  color: #5e5750;
+  color: #6b6560;
   font-size: 15px;
   font-weight: 500;
   line-height: 1.4;
@@ -2841,23 +2852,37 @@ a.mp-giro-sitio-url {
   height: 13px;
 }
 
-.mp-demo-card {
-  flex: 0 1 920px;
-  width: min(920px, 100%);
+.mp-demo-cal {
+  flex: none;
+  width: 680px;
+}
+
+.mp-calendly-embed,
+.mp-demo-cal-placeholder {
+  position: relative;
+  display: block;
+  width: 100%;
   overflow: hidden;
   background: #ffffff;
-  border: 1px solid #e4e4e7;
-  border-radius: 20px;
+  border-radius: 16px;
   box-shadow: 0 18px 40px rgba(17, 17, 17, 0.08);
 }
 
-.mp-calendly-frame,
-.mp-demo-card-placeholder {
+.mp-demo-cal-placeholder {
+  height: 602px;
+}
+
+.mp-calendly-frame {
   display: block;
   width: 100%;
-  height: 860px;
+  height: 100%;
   border: 0;
   background: #ffffff;
+}
+
+.mp-calendly-embed.is-crop .mp-calendly-frame {
+  position: absolute;
+  max-width: none;
 }
 
 .mp-demo-overlay {
@@ -2867,21 +2892,23 @@ a.mp-giro-sitio-url {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 48px 32px;
   background: rgba(0, 0, 0, 0.48);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .mp-demo-dialog {
   position: relative;
   display: flex;
-  width: min(1280px, 100%);
-  height: min(860px, calc(100vh - 40px));
+  width: min(960px, calc(100vw - 64px));
+  height: min(630px, calc(100vh - 96px));
+  max-height: 90vh;
   overflow: hidden;
   background: #ffffff;
   border-radius: 24px;
   box-shadow: 0 28px 80px rgba(0, 0, 0, 0.22);
+  outline: none;
 }
 
 .mp-demo-dialog-bar {
@@ -2889,6 +2916,13 @@ a.mp-giro-sitio-url {
   top: 14px;
   right: 14px;
   z-index: 3;
+}
+
+@media (min-width: 1100px) {
+  .mp-demo-dialog-bar {
+    right: auto;
+    left: 206px;
+  }
 }
 
 .mp-demo-close {
@@ -2908,6 +2942,15 @@ a.mp-giro-sitio-url {
   cursor: pointer;
 }
 
+.mp-demo-close:focus {
+  outline: none;
+}
+
+.mp-demo-close:focus-visible {
+  outline: 2px solid #111827;
+  outline-offset: 2px;
+}
+
 .mp-demo-close svg {
   width: 14px;
   height: 14px;
@@ -2918,8 +2961,8 @@ a.mp-giro-sitio-url {
   flex-direction: column;
   flex: none;
   box-sizing: border-box;
-  width: 352px;
-  padding: 36px 28px 28px;
+  width: 256px;
+  padding: 28px 20px 22px;
   background: #fafafa;
   border-right: 1px solid #e4e4e7;
 }
@@ -2941,18 +2984,18 @@ a.mp-giro-sitio-url {
 }
 
 .mp-demo-dialog-side h2 {
-  margin: 28px 0 0;
+  margin: 24px 0 0;
   color: #14110f;
-  font-size: 32px;
+  font-size: 28px;
   font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.8px;
+  line-height: 1.14;
+  letter-spacing: -0.7px;
 }
 
 .mp-demo-dialog-lead {
-  margin: 14px 0 0;
+  margin: 12px 0 0;
   color: #71717a;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 400;
   line-height: 1.5;
 }
@@ -2960,8 +3003,8 @@ a.mp-giro-sitio-url {
 .mp-demo-dialog-meta {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin: 28px 0 0;
+  gap: 12px;
+  margin: 22px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -2971,25 +3014,31 @@ a.mp-giro-sitio-url {
   align-items: center;
   gap: 10px;
   color: #3f3f46;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.3;
 }
 
 .mp-demo-dialog-meta svg {
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
   color: #52525b;
   flex: none;
 }
 
-.mp-demo-dialog-foot {
-  margin: auto 0 0;
-  color: #a1a1aa;
+.mp-demo-dialog-wa {
+  margin-top: auto;
   font-size: 13px;
-  font-weight: 400;
-  line-height: 1.4;
-  white-space: nowrap;
+}
+
+.mp-demo-dialog-wa span {
+  display: inline;
+}
+
+.mp-demo-dialog-wa svg {
+  display: inline;
+  margin-left: 4px;
+  vertical-align: -1px;
 }
 
 .mp-demo-dialog-body {
@@ -3002,8 +3051,13 @@ a.mp-giro-sitio-url {
 }
 
 .mp-demo-dialog-cal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex: 1 1 auto;
   min-width: 0;
+  padding: 10px 12px 8px 4px;
+  overflow: auto;
   background: #ffffff;
 }
 
@@ -3011,9 +3065,10 @@ body.mp-demo-modal-open .mp-float {
   visibility: hidden;
 }
 
-.mp-demo-dialog-cal .mp-calendly-frame {
-  height: 100%;
-  min-height: 100%;
+.mp-demo-dialog-cal .mp-calendly-embed {
+  width: 680px;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 @media (max-width: 1079px) {
@@ -3021,11 +3076,13 @@ body.mp-demo-modal-open .mp-float {
     flex-direction: column;
     align-items: stretch;
     gap: 28px;
+    width: 100%;
     padding: 56px 20px 48px;
   }
 
   .mp-demo-copy {
     flex: none;
+    width: auto;
     max-width: none;
   }
 
@@ -3054,15 +3111,17 @@ body.mp-demo-modal-open .mp-float {
     font-size: 15px;
   }
 
-  .mp-demo-card {
-    flex: none;
+  .mp-demo-cal {
     width: 100%;
+  }
+
+  .mp-calendly-embed,
+  .mp-demo-cal-placeholder {
     border-radius: 16px;
   }
 
-  .mp-calendly-frame,
-  .mp-demo-card-placeholder {
-    height: 900px;
+  .mp-demo-cal-placeholder {
+    height: 602px;
   }
 }
 
@@ -3110,14 +3169,18 @@ body.mp-demo-modal-open .mp-float {
     font-size: 28px;
   }
 
-  .mp-demo-dialog-foot {
-    margin-top: 24px;
-    white-space: normal;
+  .mp-demo-dialog-wa {
+    margin-top: 20px;
   }
 
-  .mp-demo-dialog-cal .mp-calendly-frame {
-    height: 900px;
-    min-height: 900px;
+  .mp-demo-dialog-cal {
+    display: block;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .mp-demo-dialog-cal .mp-calendly-embed {
+    width: 100%;
   }
 }
 
