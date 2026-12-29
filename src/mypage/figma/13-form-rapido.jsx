@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faPaperPlane } from '@fortawesome/free-solid-svg-icons'
+import { faArrowDown, faPaperPlane } from '@fortawesome/free-solid-svg-icons'
 import {
   EMPTY_INQUIRY,
   submitContactInquiry,
   validateContactInquiry,
 } from '../contactInquiry.js'
+import { goToSection } from '../scrollToSection.js'
 
 const imgFaScissors = '/mypage/13-form-rapido/fa-scissors--cf950b35.svg';
 const imgFaClock = '/mypage/13-form-rapido/fa-clock--d679f5f2.svg';
@@ -231,6 +232,13 @@ export default function FormRapidoSoloCaja() {
           </>
         )}
       </div>
+      <p className="mp-contact-options">
+        <span>¿Prefieres otra forma de contactarnos?</span>
+        <a className="mp-contact-options-link" href="#contactanos" onClick={(event) => goToSection(event, '#contactanos')}>
+          <span>Ver todas las opciones</span>
+          <FontAwesomeIcon icon={faArrowDown} aria-hidden="true" />
+        </a>
+      </p>
     </form>
   );
 }
