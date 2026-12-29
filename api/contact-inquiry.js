@@ -36,6 +36,7 @@ function inquiryEmail(values) {
     `Tipo de negocio: ${values.businessType}`,
     `Nombre: ${values.name}`,
     `WhatsApp: ${values.whatsapp}`,
+    `Correo electrónico: ${values.email}`,
   ].join('\n')
 
   const html = `
@@ -43,6 +44,7 @@ function inquiryEmail(values) {
     <p>Tipo de negocio: <b>${escapeHtml(values.businessType)}</b></p>
     <p>Nombre: <b>${escapeHtml(values.name)}</b></p>
     <p>WhatsApp: <a href="${escapeHtml(waUrl)}">${escapeHtml(values.whatsapp)}</a></p>
+    <p>Correo electrónico: <b>${escapeHtml(values.email)}</b></p>
   `
 
   return {
@@ -92,6 +94,7 @@ export async function handleContactInquiry({ method, body, env = process.env, se
     await deliver({
       from: smtp.from,
       to: smtp.to,
+      replyTo: validated.values.email,
       subject: message.subject,
       text: message.text,
       html: message.html,

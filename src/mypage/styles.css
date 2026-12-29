@@ -750,6 +750,17 @@ a.mp-giro-sitio-url {
   width: 16px;
   height: 16px;
 }
+#contacto button[data-name="Button · Quiero mi página"] {
+  background: #2F6BFF;
+}
+@media (hover: hover) and (pointer: fine) {
+  #contacto button[data-name="Button · Quiero mi página"]:hover:not(:disabled) {
+    background: #2558E6;
+  }
+}
+#contacto button[data-name="Button · Quiero mi página"]:active:not(:disabled) {
+  background: #1F4FD4;
+}
 #contacto button[data-name="Button · Quiero mi página"]:disabled {
   opacity: 0.72;
   cursor: wait;

@@ -18,6 +18,7 @@ export default function FormRapidoSoloCaja() {
   const [giro, setGiro] = useState(EMPTY_INQUIRY.businessType)
   const [nombre, setNombre] = useState(EMPTY_INQUIRY.name)
   const [telefono, setTelefono] = useState(EMPTY_INQUIRY.whatsapp)
+  const [correo, setCorreo] = useState(EMPTY_INQUIRY.email)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle')
 
@@ -27,12 +28,14 @@ export default function FormRapidoSoloCaja() {
       businessType: giro,
       name: nombre,
       whatsapp: telefono,
+      email: correo,
     })
     if (!result.ok) {
       setErrors({
         giro: result.fields.businessType,
         nombre: result.fields.name,
         telefono: result.fields.whatsapp,
+        correo: result.fields.email,
       })
       setStatus('idle')
       return
@@ -45,6 +48,7 @@ export default function FormRapidoSoloCaja() {
         businessType: result.values.businessType,
         name: result.values.name,
         whatsapp: telefono,
+        email: result.values.email,
       })
       if (!submitted?.ok) {
         if (submitted?.fields) {
@@ -52,6 +56,7 @@ export default function FormRapidoSoloCaja() {
             giro: submitted.fields.businessType,
             nombre: submitted.fields.name,
             telefono: submitted.fields.whatsapp,
+            correo: submitted.fields.email,
           })
         }
         setStatus('error')
@@ -187,7 +192,16 @@ export default function FormRapidoSoloCaja() {
               </div>
               {errors.telefono ? <p className="mp-error" role="alert">{errors.telefono}</p> : null}
             </div>
-            <button type="submit" disabled={status === 'sending'} className="bg-[#1faf55] content-stretch flex gap-[10px] h-[56px] items-center justify-center px-[28px] relative rounded-[999px] shrink-0 w-full" data-node-id="882:486" data-name="Button · Quiero mi página">
+            <div className="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-full" data-name="Campo · Correo electrónico">
+              <p className="[word-break:break-word] font-medium leading-[normal] not-italic relative shrink-0 text-[#14110f] text-[14px] whitespace-nowrap">
+                Correo electrónico
+              </p>
+              <div className={"bg-white border border-solid content-stretch flex h-[56px] items-center px-[18px] relative rounded-[14px] shrink-0 w-full " + (errors.correo ? "border-[#d9232a]" : "border-[#e4e4e7]")} data-name="Input · Correo electrónico">
+                <input aria-label="Correo electrónico" name="email" type="email" autoComplete="email" value={correo} onChange={(event) => setCorreo(event.target.value)} placeholder="tu@negocio.com" className="mp-input [word-break:break-word] font-normal leading-[normal] not-italic relative min-w-0 flex-1 text-[#14110f] text-[16px] placeholder:text-[#9a928a]" />
+              </div>
+              {errors.correo ? <p className="mp-error" role="alert">{errors.correo}</p> : null}
+            </div>
+            <button type="submit" disabled={status === 'sending'} className="bg-[#2F6BFF] content-stretch flex gap-[10px] h-[56px] items-center justify-center px-[28px] relative rounded-[999px] shrink-0 w-full" data-node-id="882:486" data-name="Button · Quiero mi página">
               <p className="[word-break:break-word] font-semibold leading-[normal] not-italic relative shrink-0 text-[16px] text-white whitespace-nowrap" data-node-id="882:490">
                 {status === 'sending' ? 'Enviando…' : 'Quiero mi página'}
               </p>
