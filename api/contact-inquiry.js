@@ -36,7 +36,7 @@ function inquiryEmail(values) {
     '',
     `Tipo de negocio: ${values.businessType}`,
     `Nombre: ${values.name}`,
-    `WhatsApp: ${values.whatsapp}`,
+    `Teléfono: ${values.whatsapp}`,
     `Correo electrónico: ${values.email}`,
     `Mensaje: ${message}`,
   ].join('\n')
@@ -45,7 +45,7 @@ function inquiryEmail(values) {
     <p>Nueva solicitud myPage</p>
     <p>Tipo de negocio: <b>${escapeHtml(values.businessType)}</b></p>
     <p>Nombre: <b>${escapeHtml(values.name)}</b></p>
-    <p>WhatsApp: <a href="${escapeHtml(waUrl)}">${escapeHtml(values.whatsapp)}</a></p>
+    <p>Teléfono: <a href="${escapeHtml(waUrl)}">${escapeHtml(values.whatsapp)}</a></p>
     <p>Correo electrónico: <b>${escapeHtml(values.email)}</b></p>
     <p>Mensaje:</p>
     <p>${escapeHtml(message).replaceAll('\n', '<br/>')}</p>

@@ -64,7 +64,7 @@ describe('validateContactInquiry', () => {
     assert.equal(result.ok, false)
     assert.equal(result.fields.businessType, 'Elige el tipo de negocio.')
     assert.equal(result.fields.name, 'Escribe tu nombre o el de tu negocio.')
-    assert.equal(result.fields.whatsapp, 'Escribe un WhatsApp de 10 dígitos.')
+    assert.equal(result.fields.whatsapp, 'Escribe un teléfono de 10 dígitos.')
     assert.equal(result.fields.email, 'Escribe tu correo electrónico.')
   })
 
@@ -77,7 +77,7 @@ describe('validateContactInquiry', () => {
     })
     assert.equal(result.ok, false)
     assert.equal(result.fields.businessType, 'Elige un tipo de negocio de la lista.')
-    assert.equal(result.fields.whatsapp, 'Escribe un WhatsApp de 10 dígitos.')
+    assert.equal(result.fields.whatsapp, 'Escribe un teléfono de 10 dígitos.')
     assert.equal(result.fields.email, 'Escribe un correo electrónico válido.')
   })
 })
@@ -96,7 +96,7 @@ describe('handleContactInquiry', () => {
       sendMail: async () => {},
     })
     assert.equal(result.status, 400)
-    assert.equal(result.body.fields.whatsapp, 'Escribe un WhatsApp de 10 dígitos.')
+    assert.equal(result.body.fields.whatsapp, 'Escribe un teléfono de 10 dígitos.')
   })
 
   it('returns 503 when SMTP credentials are missing', async () => {
@@ -132,11 +132,11 @@ describe('handleContactInquiry', () => {
     assert.equal(sent[0].subject, 'Nueva solicitud myPage: Café <Central>')
     assert.match(sent[0].text, /Tipo de negocio: Barbería/)
     assert.match(sent[0].text, /Nombre: Café <Central>/)
-    assert.match(sent[0].text, /WhatsApp: \+52 5512345678/)
+    assert.match(sent[0].text, /Teléfono: \+52 5512345678/)
     assert.match(sent[0].text, /Correo electrónico: hola@negocio.com/)
     assert.match(sent[0].text, /Mensaje: Hola <script>alert\(1\)<\/script>\nSegunda línea/)
     assert.match(sent[0].html, /Café &lt;Central&gt;/)
-    assert.match(sent[0].html, /href="https:\/\/wa\.me\/525512345678"/)
+    assert.match(sent[0].html, /Teléfono: <a href="https:\/\/wa\.me\/525512345678">\+52 5512345678<\/a>/)
     assert.match(sent[0].html, /Correo electrónico: <b>hola@negocio.com<\/b>/)
     assert.match(sent[0].html, /Hola &lt;script&gt;alert\(1\)&lt;\/script&gt;<br\/>Segunda línea/)
     assert.doesNotMatch(sent[0].html, /<script>/)
