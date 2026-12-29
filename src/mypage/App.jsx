@@ -19,6 +19,7 @@ import Mosaico from './Mosaico.jsx'
 import Formulario from './figma/13-form-rapido.jsx'
 import ModulosIconos from './figma/14-modulos-iconos.jsx'
 import Faq from './figma/15-faq.jsx'
+import ContactChannels from './ContactChannels.jsx'
 import Cotizacion from './figma/16-cotizacion.jsx'
 import FooterWide from './FooterWide.jsx'
 import WhatsApp from './figma/18-whatsapp-flotante.jsx'
@@ -100,6 +101,7 @@ export default function App() {
           <Section id="demo" className="mp-demo-section"><DemoSection /></Section>
           <Section height={728}><ModulosIconos /><IconosMobile /></Section>
           <Section id="contacto"><Formulario /></Section>
+          <Section id="contactanos"><ContactChannels /></Section>
           <Section id="faq"><Faq /></Section>
           <Section height={512}><Cotizacion /></Section>
           <Section className="mp-footer-section"><FooterWide /><FooterMobile /></Section>

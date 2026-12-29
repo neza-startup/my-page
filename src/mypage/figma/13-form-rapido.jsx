@@ -6,6 +6,7 @@ import {
   submitContactInquiry,
   validateContactInquiry,
 } from '../contactInquiry.js'
+import ContactOptions from '../ContactOptions.jsx'
 
 const imgFaScissors = '/mypage/13-form-rapido/fa-scissors--cf950b35.svg';
 const imgFaClock = '/mypage/13-form-rapido/fa-clock--d679f5f2.svg';
@@ -231,6 +232,7 @@ export default function FormRapidoSoloCaja() {
           </>
         )}
       </div>
+      <ContactOptions />
     </form>
   );
 }
