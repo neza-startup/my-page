@@ -3424,32 +3424,12 @@ body.mp-demo-modal-open .mp-float {
 }
 
 .mp-channels-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  width: min(760px, 100%);
   margin-bottom: 24px;
-  text-align: center;
 }
 
-.mp-channels-header h2 {
-  width: 100%;
-  margin: 0;
-  color: #0b0b0f;
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 40px;
-  letter-spacing: -0.02em;
-}
-
+.mp-channels-header h2,
 .mp-channels-header p {
-  width: min(560px, 100%);
   margin: 0;
-  color: #71717a;
-  font-size: 17px;
-  font-weight: 400;
-  line-height: 28px;
 }
 
 .mp-channels-grid {
@@ -3538,16 +3518,6 @@ body.mp-demo-modal-open .mp-float {
 @media (max-width: 767px) {
   .mp-channels {
     padding: 40px 0;
-  }
-
-  .mp-channels-header h2 {
-    font-size: 26px;
-    line-height: 32px;
-  }
-
-  .mp-channels-header p {
-    font-size: 15px;
-    line-height: 24px;
   }
 
   .mp-channels-grid {

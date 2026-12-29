@@ -141,9 +141,13 @@ export default function ContactChannels() {
   return (
     <div className="mp-channels">
       <div className="mp-channels-inner">
-        <div className="mp-channels-header">
-          <h2>Contáctanos como prefieras</h2>
-          <p>Platícanos de tu negocio, nosotros te ayudamos.</p>
+        <div className="mp-channels-header [word-break:break-word] content-stretch flex flex-col gap-[16px] items-center not-italic relative shrink-0 text-center w-[980px]" data-name="Section header">
+          <h2 className="font-bold leading-[1.08] min-w-full relative shrink-0 text-[#14110f] text-[60px] tracking-[-1.8px] w-[min-content]">
+            Contáctanos como prefieras
+          </h2>
+          <p className="font-normal leading-[1.5] min-w-full relative shrink-0 text-[#5e5750] text-[19px] w-[min-content]">
+            Platícanos de tu negocio, nosotros te ayudamos.
+          </p>
         </div>
         <div className="mp-channels-grid">
           {CHANNELS.map((channel) => (
