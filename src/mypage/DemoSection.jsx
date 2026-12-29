@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import { faCheck } from '@fortawesome/free-solid-svg-icons'
-import { WHATSAPP_URL } from './contact.js'
 import CalendlyEmbed from './CalendlyEmbed.jsx'
-import ExternalArrow from './ExternalArrow.jsx'
+import ContactOptions from './ContactOptions.jsx'
 
 const CHECKS = [
   'Vemos cómo funcionaría para tu negocio',
@@ -50,14 +48,7 @@ export default function DemoSection() {
             </li>
           ))}
         </ul>
-        <a className="mp-demo-wa" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-          <span>¿Prefieres mandarnos mensaje?</span>
-          <span className="mp-demo-wa-brand">
-            <span className="mp-demo-wa-name">WhatsApp</span>
-            <FontAwesomeIcon icon={faWhatsapp} aria-hidden="true" />
-            <ExternalArrow />
-          </span>
-        </a>
+        <ContactOptions className="mp-demo-contact-options" />
       </div>
       <div className="mp-demo-cal">
         {embedReady ? (
