@@ -3388,6 +3388,31 @@ body.mp-demo-modal-open .mp-float {
   line-height: 18px;
 }
 
+.mp-demo-contact-options {
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  width: max-content;
+  max-width: none;
+  margin-top: 19px;
+  white-space: nowrap;
+}
+
+@media (min-width: 1080px) {
+  .mp-demo {
+    width: min(1222px, 100%);
+    gap: 42px;
+  }
+}
+
+@media (max-width: 1079px) {
+  .mp-demo-contact-options {
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+
 .mp-contact-options-link {
   display: inline-flex;
   align-items: center;
