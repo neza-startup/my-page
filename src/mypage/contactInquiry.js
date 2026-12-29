@@ -52,8 +52,8 @@ export function validateContactInquiry(input) {
     fields.businessType = 'Elige un tipo de negocio de la lista.'
   }
   if (!values.name) fields.name = 'Escribe tu nombre o el de tu negocio.'
-  if (!values.whatsapp) fields.whatsapp = 'Escribe un WhatsApp de 10 dígitos.'
-  else if (digits.length !== 10) fields.whatsapp = 'Escribe un WhatsApp de 10 dígitos.'
+  if (!values.whatsapp) fields.whatsapp = 'Escribe un teléfono de 10 dígitos.'
+  else if (digits.length !== 10) fields.whatsapp = 'Escribe un teléfono de 10 dígitos.'
   if (!values.email) fields.email = 'Escribe tu correo electrónico.'
   else if (values.email.length > 120 || !EMAIL.test(values.email)) {
     fields.email = 'Escribe un correo electrónico válido.'

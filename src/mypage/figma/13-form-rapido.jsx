@@ -186,14 +186,14 @@ export default function FormRapidoSoloCaja() {
             </div>
             <div className="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-full" data-node-id="882:480" data-name="Campo · WhatsApp">
               <p className="[word-break:break-word] font-medium leading-[normal] not-italic relative shrink-0 text-[#14110f] text-[14px] whitespace-nowrap" data-node-id="882:481">
-                WhatsApp
+                Teléfono
               </p>
               <div className={"bg-white border border-solid content-stretch flex gap-[12px] h-[56px] items-center px-[18px] relative rounded-[14px] shrink-0 w-full " + (errors.telefono ? "border-[#d9232a]" : "border-[#e4e4e7]")} data-node-id="882:482" data-name="Input · WhatsApp">
                 <p className="[word-break:break-word] font-semibold leading-[normal] not-italic relative shrink-0 text-[#14110f] text-[16px] whitespace-nowrap" data-node-id="882:483">
                   +52
                 </p>
                 <div className="bg-[#e4e4e7] h-[24px] relative shrink-0 w-px" data-node-id="882:484" data-name="Divisor" />
-                <input aria-label="WhatsApp" name="whatsapp" inputMode="numeric" autoComplete="tel" value={telefono} onChange={(event) => setTelefono(event.target.value)} placeholder="55 1234 5678" className="mp-input [word-break:break-word] font-normal leading-[normal] not-italic relative min-w-0 flex-1 text-[#14110f] text-[16px] placeholder:text-[#9a928a]" data-node-id="882:485" />
+                <input aria-label="Teléfono" name="whatsapp" inputMode="numeric" autoComplete="tel" value={telefono} onChange={(event) => setTelefono(event.target.value)} placeholder="55 1234 5678" className="mp-input [word-break:break-word] font-normal leading-[normal] not-italic relative min-w-0 flex-1 text-[#14110f] text-[16px] placeholder:text-[#9a928a]" data-node-id="882:485" />
               </div>
               {errors.telefono ? <p className="mp-error" role="alert">{errors.telefono}</p> : null}
             </div>
