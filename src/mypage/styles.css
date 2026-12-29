@@ -741,8 +741,56 @@ a.mp-giro-sitio-url {
   font-family: inherit;
 }
 .mp-input::placeholder { color: #9a928a; }
+.mp-textarea {
+  resize: vertical;
+  min-height: 72px;
+  line-height: 1.5;
+}
 [data-name^="Input"]:focus-within { border-color: #111 !important; }
 .mp-error { margin: -4px 0 0; color: #d9232a; font-size: 13px; line-height: 1.4; }
+.mp-form-error { margin: 0; text-align: center; width: 100%; }
+.mp-form-submit-icon {
+  color: #fff;
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+#contacto button[data-name="Button · Quiero mi página"] {
+  background: #2F6BFF;
+}
+@media (hover: hover) and (pointer: fine) {
+  #contacto button[data-name="Button · Quiero mi página"]:hover:not(:disabled) {
+    background: #2558E6;
+  }
+}
+#contacto button[data-name="Button · Quiero mi página"]:active:not(:disabled) {
+  background: #1F4FD4;
+}
+#contacto button[data-name="Button · Quiero mi página"]:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+.mp-form-success {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  text-align: center;
+  padding: 12px 4px 8px;
+}
+.mp-form-success-title {
+  margin: 0;
+  color: #14110f;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.mp-form-success-copy {
+  margin: 0;
+  color: #5e5750;
+  font-size: 16px;
+  line-height: 1.5;
+}
 
 [data-name^="Chip ·"] p {
   width: auto !important;
