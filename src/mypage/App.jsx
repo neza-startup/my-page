@@ -97,9 +97,9 @@ export default function App() {
           <Section id="precios" height={936}><Precios /><PreciosMobile /></Section>
           <Section id="testimonios" height={776}><Testimonio /></Section>
           <Section height={922.5}><Mosaico /><MosaicoMobile /></Section>
-          <Section id="contacto"><Formulario /></Section>
-          <Section height={728}><ModulosIconos /><IconosMobile /></Section>
           <Section id="demo" className="mp-demo-section"><DemoSection /></Section>
+          <Section height={728}><ModulosIconos /><IconosMobile /></Section>
+          <Section id="contacto"><Formulario /></Section>
           <Section id="faq"><Faq /></Section>
           <Section height={512}><Cotizacion /></Section>
           <Section className="mp-footer-section"><FooterWide /><FooterMobile /></Section>
