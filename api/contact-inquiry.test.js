@@ -29,6 +29,25 @@ describe('validateContactInquiry', () => {
     assert.equal(result.values.whatsapp, '+52 5512345678')
     assert.equal(result.values.whatsappDigits, '5512345678')
     assert.equal(result.values.email, 'carlos@negocio.com')
+    assert.equal(result.values.message, '')
+  })
+
+  it('accepts an optional message and keeps line breaks', () => {
+    const result = validateContactInquiry({
+      ...VALID,
+      message: '  Quiero catálogo.\nY agenda.  ',
+    })
+    assert.equal(result.ok, true)
+    assert.equal(result.values.message, 'Quiero catálogo.\nY agenda.')
+  })
+
+  it('rejects a message longer than 2000 characters', () => {
+    const result = validateContactInquiry({
+      ...VALID,
+      message: 'x'.repeat(2001),
+    })
+    assert.equal(result.ok, false)
+    assert.equal(result.fields.message, 'El mensaje es demasiado largo.')
   })
 
   it('accepts a WhatsApp number that already includes 52', () => {
@@ -98,6 +117,7 @@ describe('handleContactInquiry', () => {
         ...VALID,
         name: 'Café <Central>',
         email: 'hola@negocio.com',
+        message: 'Hola <script>alert(1)</script>\nSegunda línea',
       },
       env: SMTP_ENV,
       sendMail: async (mail) => {
@@ -114,10 +134,28 @@ describe('handleContactInquiry', () => {
     assert.match(sent[0].text, /Nombre: Café <Central>/)
     assert.match(sent[0].text, /WhatsApp: \+52 5512345678/)
     assert.match(sent[0].text, /Correo electrónico: hola@negocio.com/)
+    assert.match(sent[0].text, /Mensaje: Hola <script>alert\(1\)<\/script>\nSegunda línea/)
     assert.match(sent[0].html, /Café &lt;Central&gt;/)
     assert.match(sent[0].html, /href="https:\/\/wa\.me\/525512345678"/)
     assert.match(sent[0].html, /Correo electrónico: <b>hola@negocio.com<\/b>/)
+    assert.match(sent[0].html, /Hola &lt;script&gt;alert\(1\)&lt;\/script&gt;<br\/>Segunda línea/)
     assert.doesNotMatch(sent[0].html, /<script>/)
+  })
+
+  it('shows an em dash when the optional message is empty', async () => {
+    const sent = []
+    const result = await handleContactInquiry({
+      method: 'POST',
+      body: VALID,
+      env: SMTP_ENV,
+      sendMail: async (mail) => {
+        sent.push(mail)
+      },
+    })
+
+    assert.equal(result.status, 200)
+    assert.match(sent[0].text, /Mensaje: —/)
+    assert.match(sent[0].html, /<p>—<\/p>/)
   })
 
   it('returns 502 when sendMail fails', async () => {

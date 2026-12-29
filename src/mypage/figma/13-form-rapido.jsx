@@ -19,6 +19,7 @@ export default function FormRapidoSoloCaja() {
   const [nombre, setNombre] = useState(EMPTY_INQUIRY.name)
   const [telefono, setTelefono] = useState(EMPTY_INQUIRY.whatsapp)
   const [correo, setCorreo] = useState(EMPTY_INQUIRY.email)
+  const [mensaje, setMensaje] = useState(EMPTY_INQUIRY.message)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle')
 
@@ -29,6 +30,7 @@ export default function FormRapidoSoloCaja() {
       name: nombre,
       whatsapp: telefono,
       email: correo,
+      message: mensaje,
     })
     if (!result.ok) {
       setErrors({
@@ -36,6 +38,7 @@ export default function FormRapidoSoloCaja() {
         nombre: result.fields.name,
         telefono: result.fields.whatsapp,
         correo: result.fields.email,
+        mensaje: result.fields.message,
       })
       setStatus('idle')
       return
@@ -49,6 +52,7 @@ export default function FormRapidoSoloCaja() {
         name: result.values.name,
         whatsapp: telefono,
         email: result.values.email,
+        message: result.values.message,
       })
       if (!submitted?.ok) {
         if (submitted?.fields) {
@@ -57,6 +61,7 @@ export default function FormRapidoSoloCaja() {
             nombre: submitted.fields.name,
             telefono: submitted.fields.whatsapp,
             correo: submitted.fields.email,
+            mensaje: submitted.fields.message,
           })
         }
         setStatus('error')
@@ -200,6 +205,15 @@ export default function FormRapidoSoloCaja() {
                 <input aria-label="Correo electrónico" name="email" type="email" autoComplete="email" value={correo} onChange={(event) => setCorreo(event.target.value)} placeholder="tu@negocio.com" className="mp-input [word-break:break-word] font-normal leading-[normal] not-italic relative min-w-0 flex-1 text-[#14110f] text-[16px] placeholder:text-[#9a928a]" />
               </div>
               {errors.correo ? <p className="mp-error" role="alert">{errors.correo}</p> : null}
+            </div>
+            <div className="content-stretch flex flex-col gap-[8px] items-start relative shrink-0 w-full" data-name="Campo · Mensaje">
+              <p className="[word-break:break-word] font-medium leading-[normal] not-italic relative shrink-0 text-[#14110f] text-[14px] whitespace-nowrap">
+                Mensaje (opcional)
+              </p>
+              <div className={"bg-white border border-solid content-stretch flex items-start px-[18px] py-[14px] relative rounded-[14px] shrink-0 w-full " + (errors.mensaje ? "border-[#d9232a]" : "border-[#e4e4e7]")} data-name="Input · Mensaje">
+                <textarea aria-label="Mensaje (opcional)" name="message" rows={3} maxLength={2000} value={mensaje} onChange={(event) => setMensaje(event.target.value)} placeholder="Cuéntanos un poco sobre tu negocio o qué te gustaría en tu página..." className="mp-input mp-textarea [word-break:break-word] font-normal leading-[1.5] not-italic relative min-w-0 flex-1 text-[#14110f] text-[16px] placeholder:text-[#9a928a]" />
+              </div>
+              {errors.mensaje ? <p className="mp-error" role="alert">{errors.mensaje}</p> : null}
             </div>
             <button type="submit" disabled={status === 'sending'} className="bg-[#2F6BFF] content-stretch flex gap-[10px] h-[56px] items-center justify-center px-[28px] relative rounded-[999px] shrink-0 w-full" data-node-id="882:486" data-name="Button · Quiero mi página">
               <p className="[word-break:break-word] font-semibold leading-[normal] not-italic relative shrink-0 text-[16px] text-white whitespace-nowrap" data-node-id="882:490">

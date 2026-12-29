@@ -741,6 +741,11 @@ a.mp-giro-sitio-url {
   font-family: inherit;
 }
 .mp-input::placeholder { color: #9a928a; }
+.mp-textarea {
+  resize: vertical;
+  min-height: 72px;
+  line-height: 1.5;
+}
 [data-name^="Input"]:focus-within { border-color: #111 !important; }
 .mp-error { margin: -4px 0 0; color: #d9232a; font-size: 13px; line-height: 1.4; }
 .mp-form-error { margin: 0; text-align: center; width: 100%; }

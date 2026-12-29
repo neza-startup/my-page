@@ -12,6 +12,7 @@ export const EMPTY_INQUIRY = {
   name: '',
   whatsapp: '',
   email: '',
+  message: '',
 }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -41,6 +42,7 @@ export function validateContactInquiry(input) {
     name: asText(input?.name),
     whatsapp: asText(input?.whatsapp),
     email: asText(input?.email).toLowerCase(),
+    message: String(input?.message ?? '').trim(),
   }
   const fields = {}
   const digits = mxWhatsappDigits(values.whatsapp)
@@ -56,6 +58,7 @@ export function validateContactInquiry(input) {
   else if (values.email.length > 120 || !EMAIL.test(values.email)) {
     fields.email = 'Escribe un correo electrónico válido.'
   }
+  if (values.message.length > 2000) fields.message = 'El mensaje es demasiado largo.'
 
   if (Object.keys(fields).length > 0) return { ok: false, fields, values }
   return {

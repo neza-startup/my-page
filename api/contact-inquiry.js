@@ -30,6 +30,7 @@ function smtpConfig(env) {
 
 function inquiryEmail(values) {
   const waUrl = whatsappWaMeUrl(values.whatsappDigits)
+  const message = values.message || '—'
   const text = [
     'Nueva solicitud myPage',
     '',
@@ -37,6 +38,7 @@ function inquiryEmail(values) {
     `Nombre: ${values.name}`,
     `WhatsApp: ${values.whatsapp}`,
     `Correo electrónico: ${values.email}`,
+    `Mensaje: ${message}`,
   ].join('\n')
 
   const html = `
@@ -45,6 +47,8 @@ function inquiryEmail(values) {
     <p>Nombre: <b>${escapeHtml(values.name)}</b></p>
     <p>WhatsApp: <a href="${escapeHtml(waUrl)}">${escapeHtml(values.whatsapp)}</a></p>
     <p>Correo electrónico: <b>${escapeHtml(values.email)}</b></p>
+    <p>Mensaje:</p>
+    <p>${escapeHtml(message).replaceAll('\n', '<br/>')}</p>
   `
 
   return {
