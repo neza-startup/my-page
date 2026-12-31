@@ -108,13 +108,13 @@ export default function Carrusel() {
             <p className=" font-normal relative shrink-0 text-[#71717a] text-[16px] leading-[normal]">{item.caption}</p>
           </div>
           <div className="carrusel-controls" data-name="Controles · carrusel">
-            <button type="button" className="mp-round" aria-label="Ejemplo anterior" onClick={() => shift(-1)}>
+            <button type="button" className="mp-round carrusel-arrow carrusel-arrow-prev" aria-label="Ejemplo anterior" onClick={() => shift(-1)}>
               <span className="mp-chevron">
                 <img alt="" src={CHEVRON_LEFT} />
               </span>
             </button>
             <Dots active={active} />
-            <button type="button" className="mp-round" aria-label="Ejemplo siguiente" onClick={() => shift(1)}>
+            <button type="button" className="mp-round carrusel-arrow carrusel-arrow-next" aria-label="Ejemplo siguiente" onClick={() => shift(1)}>
               <span className="mp-chevron mp-chevron-right">
                 <img alt="" src={CHEVRON_RIGHT} />
               </span>
