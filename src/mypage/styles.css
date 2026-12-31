@@ -590,12 +590,26 @@ a {
 }
 .carrusel-controls {
   position: absolute;
-  left: 531px;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 780px;
+  z-index: 5;
+  pointer-events: none;
+}
+.carrusel-arrow {
+  position: absolute;
+  top: 288.3px;
+  pointer-events: auto;
+  box-shadow: 0px 4px 16px -4px #0000001a;
+}
+.carrusel-arrow-prev { left: 28px; }
+.carrusel-arrow-next { right: 28px; }
+.carrusel-controls .mp-dots {
+  position: absolute;
+  left: 50%;
   top: 700.7px;
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  z-index: 4;
+  transform: translateX(-50%);
 }
 .mp-round {
   width: 44px;
@@ -1726,6 +1740,26 @@ a.mp-giro-sitio-url {
   }
   .carrusel-caption, .carrusel-controls { position: relative; left: auto; top: auto; width: 100%; justify-content: center; }
   .carrusel-caption { margin-bottom: 14px; }
+  .carrusel-controls {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: auto;
+    pointer-events: auto;
+  }
+  .carrusel-arrow {
+    position: static;
+    top: auto;
+    left: auto;
+    right: auto;
+    box-shadow: none;
+  }
+  .carrusel-controls .mp-dots {
+    position: static;
+    left: auto;
+    top: auto;
+    transform: none;
+  }
 
   [data-name="Personalizada row"] { flex-direction: column !important; gap: 32px !important; align-items: stretch !important; }
   [data-name="Customizer mockup"] {
