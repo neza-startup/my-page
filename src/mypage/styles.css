@@ -852,7 +852,8 @@ a.mp-giro-sitio-url {
 [data-name^="Paso "],
 [data-name^="FAQ abierta"],
 [data-name^="FAQ cerrada"],
-[data-name="Testimonio · El Padrino Relojero (frente)"] {
+[data-name="Testimonio · El Padrino Relojero (frente)"],
+.mp-channels-pill {
   transition: transform 200ms ease, box-shadow 200ms ease;
 }
 @media (hover: hover) and (pointer: fine) {
@@ -861,7 +862,8 @@ a.mp-giro-sitio-url {
   [data-name^="Paso "]:hover,
   [data-name^="FAQ abierta"]:hover,
   [data-name^="FAQ cerrada"]:hover,
-  [data-name="Testimonio · El Padrino Relojero (frente)"]:hover {
+  [data-name="Testimonio · El Padrino Relojero (frente)"]:hover,
+  .mp-channels-pill:hover {
     transform: translateY(-4px);
   }
   [data-name^="Button"]:hover,
@@ -3466,6 +3468,10 @@ body.mp-demo-modal-open .mp-float {
 .mp-channels-pill:focus-visible {
   outline: 2px solid #2f6bff;
   outline-offset: 3px;
+}
+
+.mp-channels-pill:focus-visible {
+  transform: translateY(-4px);
 }
 
 .mp-channels {
